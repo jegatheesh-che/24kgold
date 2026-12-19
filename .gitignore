@@ -1,0 +1,8 @@
+# Raw source media (site loads optimized assets from /images)
+assets/
+
+# Python cache & OS clutter
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

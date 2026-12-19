@@ -1,0 +1,1961 @@
+/* ==========================================================================
+   24 KT Gold Appraisal Training Institute — GSAP Editorial Motion Engine
+   - Ultra-minimal Thirukkural 267 opening -> one-scroll sticky Hero reveal
+   - Floating Pill Navbar gliding indicator
+   - Interactive GSAP "Who We Are" animations (scrubbed parallax + pillars)
+   - Solid-color DOWN → TOP curtain reveal on every image across the site
+   - Live EN / த translations, Syllabus Accordion, Lightbox, WhatsApp Form
+   ========================================================================== */
+
+(() => {
+  "use strict";
+
+  const WA_NUMBER = "919944773929";
+  const LANG_KEY = "kt24_lang";
+
+  const I18N = {
+    en: {
+      nav_home: "Home",
+      nav_about: "About",
+      nav_course: "Course",
+      nav_gallery: "Gallery",
+      nav_contact: "Contact",
+      nav_cta: "Enquire Now",
+      nav_menu: "Menu",
+      nav_close: "Close",
+      wa_direct: "WhatsApp Direct →",
+
+      teaser_title: "Value of Gold",
+      teaser_cta: "Scroll to enter",
+
+      hero_title_a: "VALUE",
+      hero_title_b: "OF GOLD",
+      hero_kicker: "GOLD APPRAISAL & TRAINING",
+      hero_desc:
+        "Hands-on 3-day gold purity & valuation training built on 23+ years of real banking and appraisal experience.",
+      hero_meta: "Jan 07–09, 2027 · Villivakkam, Chennai",
+      hero_cta_primary: "Reserve Seat",
+      hero_cta_secondary: "Syllabus",
+      hero_right_note:
+        "Trust • Technique • Training. Practical classroom sessions using touchstones, precision scales, microscopes, and testing salts — preparing you for banks, pawnshops, and private finance.",
+
+      stat_1_label: "Established",
+      stat_1_note: "Legacy of ethical valuation",
+      stat_2_label: "Years Experience",
+      stat_2_note: "Gold purity & loan appraisal",
+      stat_3_label: "Appraisers Trained",
+      stat_3_note: "Cooperative, govt & private",
+      stat_4_label: "Years in Banking",
+      stat_4_note: "TNSC Bank · Vigilance & Branch",
+
+      vision_eyebrow: "Who We Are",
+      vision_title: "Precision Built on <em>Trust</em>, Proven in Practice.",
+      vision_lead:
+        "Established in 2009 in Chennai, 24 KT Gold Appraisal Training Institute turns classroom knowledge into practical, bank-ready skill — under the motto Trust • Technique • Training.",
+      vision_k: "Vision",
+      vision_t: "South India's Premier Gold Appraisal Center",
+      vision_b:
+        "To empower individuals with accurate, ethical, and industry-standard valuation skills under our core motto: Trust • Technique • Training.",
+      mission_k: "Mission",
+      mission_t: "Real Tools. Real Confidence. Real Careers.",
+      mission_b:
+        "To provide hands-on, practical training that equips aspiring professionals to accurately assess the Value of Gold and build rewarding careers in banking, finance, and the jewelry sector.",
+
+      pillar_1_t: "Trust",
+      pillar_1_d:
+        "Decades of vigilance and branch jewel-loan integrity guiding every valuation method we teach.",
+      pillar_2_t: "Technique",
+      pillar_2_d:
+        "Rubbing, acid testing, metallurgy, and spurious-jewel detection practiced directly with real tools.",
+      pillar_3_t: "Training",
+      pillar_3_d:
+        "Focused 3-day batches in Villivakkam with clear Tamil & English instruction built for job readiness.",
+
+      spec_eyebrow: "Ornament Study",
+      spec_title: "Varieties You Learn to Assess",
+      spec_sub:
+        "From antique temple harams to everyday chains — understand purity, wastage, and risk.",
+      spec_1: "Antique Bangles",
+      spec_2: "Plain Gold Bands",
+      spec_3: "Assorted Kadas",
+      spec_4: "Chains & Links",
+      about_tab_1: "Institute",
+      about_tab_2: "Vision",
+      about_tab_3: "Mission",
+      about_bar_left: "Trust · Technique · Training",
+      explore_about: "Explore More About Us",
+      explore_course: "Explore Full Course & Syllabus",
+      explore_founder: "Explore Founder Profile",
+      explore_gallery: "Explore Full Gallery",
+
+      course_eyebrow: "3-Day Intensive Workshop",
+      course_title: "Gold Jewelry Appraisal <em>Training Class</em>",
+      c_card1_k: "Module 01",
+      c_card1_t: "Purity & <em>Acid Testing</em>",
+      c_card1_d:
+        "Guided touchstone rubbing, karat checks (18K–24K), and base metal identification practiced directly with real tools.",
+      c_card2_k: "Module 02",
+      c_card2_t: "Fake & <em>Plating Detection</em>",
+      c_card2_d:
+        "Spot electroplating, hollow risks, wax-filled pieces, and modern spurious ornaments before approving value.",
+      c_card3_k: "Module 03",
+      c_card3_t: "Bank Loan <em>Valuation</em>",
+      c_card3_d:
+        "Simple, accurate gross weight, wastage deductions, net gold weight, and 75% loan-to-value math for banks and pawnshops.",
+
+      founder_cap: "<strong>A. John Antony Ramesh</strong>B.Com., M.Sc.(Psy) · Chennai",
+      founder_stamp_a: "23+ /",
+      founder_stamp_b: "2009",
+      founder_heading: "THE FOUNDER",
+      founder_sub: "A. John Antony Ramesh · 19 Years in TNSC Bank",
+      founder_p1:
+        "With over 23 years of hands-on valuation mastery—including 19 years inside TNSC Bank across 9 years in the Vigilance Team and 10 years issuing branch jewel loans—A. John Antony Ramesh founded 24 KT Institute in 2009 to pass on real-world purity testing and spurious-jewel detection.",
+      founder_p2:
+        "Today he actively leads hands-on appraiser cohorts for Virat Vishwakarma Sevalaya (2025 onwards) and EDII (Entrepreneurship Development and Innovation Institute, 2026), having trained more than 1,000 appraisers across cooperative, government, and private financial institutions.",
+
+      career_eyebrow: "Career Pathways",
+      career_title: "Built for Real <em>Employment</em>",
+      career_1_t: "Cooperative Banks",
+      career_1_d: "Jewel loan verification & branch appraiser positions.",
+      career_2_t: "Public Sector Banks",
+      career_2_d: "Prepared for bank empanelment and valuation standards.",
+      career_3_t: "Pawnshops",
+      career_3_d: "Confident purity checks, deductions, and daily valuation.",
+      career_4_t: "Private Finance",
+      career_4_d: "Ready for gold-loan NBFCs and private financial institutions.",
+
+      gal_eyebrow: "Inside the Classroom",
+      gal_title: "Real Training. Real Batches.",
+      gal_sub: "Click any photograph to view full size.",
+      gal_1: "Hands-on touchstone & testing tray demonstration",
+      gal_2: "Classroom theory — wastage & purity math",
+      gal_3: "VVS 10th Batch — LTV & loan valuation class",
+      gal_4: "Batch graduates with course booklets",
+      gal_5: "Completed training batch with faculty",
+
+      enq_eyebrow: "Admissions Open",
+      enq_title: "Begin Your <em>Appraisal</em> Career.",
+      enq_lead:
+        "Next 3-day batch: Jan 07, 08 & 09, 2027 in Villivakkam, Chennai. Reach out for fee details and seat booking.",
+      enq_cta_page: "Go to Contact Page",
+      enq_cta_wa: "Chat on WhatsApp",
+
+      footer_desc:
+        "Practical, ethical gold appraisal training in Chennai since 2009. Equipping aspiring appraisers with Trust • Technique • Training.",
+      footer_links_t: "Explore",
+      footer_contact_t: "Contact",
+      footer_top: "Back to Opening ↑",
+      footer_copy:
+        "© 2026 24 KT Gold Appraisal Training Institute. All rights reserved.",
+
+      /* About Page (about.html) */
+      ab_hello: "HELLO,",
+      ab_name: "I'M JOHN ANTONY",
+      ab_tag1: "FOUNDER & LEAD TRAINER",
+      ab_tag2: "19 YEARS TNSC BANK",
+      ab_tag3: "1,000+ APPRAISERS TRAINED",
+      ab_story_t: "Precision built on <em>trust</em>.",
+      ab_story_p1:
+        "Before launching 24 KT Gold Appraisal Training Institute in 2009, A. John Antony Ramesh (B.Com., M.Sc.Psy) spent 19 years inside TNSC Bank—serving 10 years at branch level issuing jewel loans and 9 years in the Vigilance Team detecting risk and spurious ornaments.",
+      ab_story_p2:
+        "With over 23 years of hands-on valuation mastery, he continues to mentor batches for Virat Vishwakarma Sevalaya (2025 onwards) and EDII (Entrepreneurship Development and Innovation Institute, 2026), turning complete beginners into confident, bank-ready gold appraisers.",
+      ab_cta_course: "View 3-Day Course & Syllabus →",
+      vision_k: "Vision",
+      vision_t: "South India's Premier Gold Appraisal Center",
+      vision_b:
+        "To empower individuals with accurate, ethical, and industry-standard valuation skills under our core motto: Trust • Technique • Training.",
+      mission_k: "Mission",
+      mission_t: "Real Tools. Real Confidence. Real Careers.",
+      mission_b:
+        "To provide hands-on, practical training that equips aspiring professionals to accurately assess the Value of Gold and build rewarding careers in banking, finance, and the jewelry sector.",
+      ab_exp_k: "Track Record",
+      ab_exp_t: "23+ Years of <em>Real Experience</em>",
+      led_1_t: "2026",
+      led_1_r: "Jewel Appraiser Course Trainer — EDII",
+      led_1_s: "Entrepreneurship Development and Innovation Institute",
+      led_2_t: "2025 – Present",
+      led_2_r: "Jewel Appraiser Course Trainer — Virat Vishwakarma Sevalaya",
+      led_2_s: "Ongoing recurring batches across Chennai",
+      led_3_t: "19 Years",
+      led_3_r: "Banking Experience — TNSC Bank",
+      led_3_s: "9 years Vigilance Team · 10 years Branch experience issuing jewel loans",
+      led_4_t: "Core Specialty",
+      led_4_r: "Purity Testing & Spurious Jewel Identification",
+      led_4_s: "Over 1,000 gold appraisers trained across cooperative, government, and private institutions",
+
+      /* Course Page (course.html) */
+      cr_hero_kicker: "3-Day Intensive Workshop · Jan 07–09, 2027",
+      cr_hero_title: "Gold Appraisal<br /><em>&amp; Purity</em> Training",
+      cr_hero_note:
+        "A 3-day intensive workshop teaching real touchstone rubbing, acid testing, wastage math, and fake-jewelry detection—built for jobs in banks and finance institutions.",
+      cr_spec_1_k: "Schedule",
+      cr_spec_1_v: "3 Days · 10 AM – 5 PM",
+      cr_spec_2_k: "Eligibility",
+      cr_spec_2_v: "Age 18+ · 10th Pass & Above",
+      cr_spec_3_k: "Venue",
+      cr_spec_3_v: "Villivakkam, Chennai",
+      cr_hero_btn: "Book Upcoming Batch",
+      cr_hero_syl: "08 Core Topics ↓",
+      cr_eyebrow: "Jan 07, 08 & 09, 2027 · 10 AM – 5 PM · Villivakkam, Chennai",
+      cr_lead_title:
+        "At 24 KT Institute, we train you with real testing tools so every valuation is <em>calm, ethical, and accurate</em>",
+      cr_sub_p1:
+        "Train directly on touchstones, precision weighing scales, microscopes, and testing salts—distinguishing genuine 18K–24K gold from electroplated and base-metal imitations.",
+      cr_sub_p2:
+        "Open to anyone age 18+ with 10th standard pass & above. Bring an Aadhaar Card copy, educational certificate, and 2 passport-size photographs to register.",
+      cr_sub_cta: "Ask Fee & Seat Availability →",
+      cr_trio_note:
+        "Every batch combines whiteboard bank LTV calculations with practical rubbing, acid checks, and hands-on ornament inspection in Chennai.",
+      cov_eyebrow: "Complete Syllabus · 08 Core Topics",
+      cov_title: "What You Will <em>Learn</em>",
+      cov_prog_label: "Modules Explored",
+      cr_adm_k: "Admissions & Registration",
+      cr_adm_t: "Ready for the <em>Next Batch?</em>",
+      cr_adm_sub:
+        "Upcoming 3-Day Workshop: Jan 07, 08 & 09, 2027 (10:00 AM – 5:00 PM) at Villivakkam, Chennai — preparing graduates for Cooperative Banks, Public Sector Banks, Pawnshops, and Finance Firms.",
+      cr_doc_1: "Copy of Aadhaar Card",
+      cr_doc_2: "Educational Qualification Certificate (10th pass or above)",
+      cr_doc_3: "2 Passport-size photographs · Age 18+",
+      cr_adm_cta: "Reserve Your Seat",
+      syl_1_t: "Gold Jewels Wastage",
+      syl_1_d:
+        "Understand making wastage (சேதாரம்), stone/enamel deductions, and how real-world banks and pawnshops treat wastage during pledge valuation.",
+      syl_2_t: "Rubbing Practice",
+      syl_2_d:
+        "Guided hands-on touchstone rubbing technique — depth, angle, pressure, and clean streak placement without damaging the customer's ornament.",
+      syl_3_t: "Karat Identification & Acid Testing",
+      syl_3_d:
+        "Accurately read streak reactions across 18K, 20K, 22K, and 24K standards using controlled testing acids and salts.",
+      syl_4_t: "Precious & Base Metal Identification (Practicals)",
+      syl_4_d:
+        "Practical sessions distinguishing gold from silver, brass, copper, nickel, and mixed-alloy imitations using physical and chemical checks.",
+      syl_5_t: "Electroplating & Fake Jewellery Identification",
+      syl_5_d:
+        "Spot layered gold plating, heavy solder joints, filled ornaments, and modern spurious pieces designed to pass casual inspection.",
+      syl_6_t: "Basic Metallurgy of Gold",
+      syl_6_d:
+        "Essential alloying knowledge, melting behavior, hallmark awareness, and how copper, silver, or zinc affect color, weight, and test reactions.",
+      syl_7_t: "Risk Involved in Uncommon Items",
+      syl_7_d:
+        "Assess complex ornaments — hollow bangles, enamel work, threaded beads, wax-filled pieces, and stone-heavy jewelry — to prevent valuation loss.",
+      syl_8_t: "Gross Weight & Net Weight Calculation",
+      syl_8_d:
+        "Step-by-step bank valuation sheet math: gross weight, permissible deductions, net gold weight, purity conversion, and 75% loan-to-value calculation.",
+
+      /* Contact Page (contact.html) */
+      ct_eyebrow: "Admissions Open · Jan 07–09, 2027",
+      ct_title: "YOUR APPRAISAL JOURNEY<br /><em>BEGINS HERE</em>",
+      ct_sub:
+        "Reach out directly to confirm batch seats, fee details, and venue instructions for Villivakkam, Chennai.",
+      ct_card_t: "Contact Us",
+      ct_phone_sub: "Direct Call & WhatsApp Admissions",
+      ct_email_sub: "Official Institute Desk",
+      ct_venue_val: "Villivakkam, Chennai",
+      ct_venue_sub: "3-Day Training Venue · 10 AM – 5 PM",
+      ct_office_val: "17/85, Nehru Street, Venkateshwara Nagar",
+      ct_office_sub: "Kolathur, Chennai – 600099 (Office)",
+      ct_docs_val: "Eligibility: Age 18+ · 10th Pass & Above",
+      ct_docs_sub: "Bring Aadhaar, 10th+ Certificate & 2 Photos",
+      ct_form_k: "DIRECT ADMISSIONS",
+      ct_form_t: "Send An Enquiry",
+      ct_form_s:
+        "Fill in your details below — WhatsApp opens immediately with your message addressed to +91 9944773929.",
+      f_name: "Your Name *",
+      f_name_ph: "e.g. Karthik S.",
+      f_phone: "Phone / WhatsApp Number *",
+      f_phone_ph: "e.g. 98400 12345",
+      f_age: "Age (18+) *",
+      f_qual: "Qualification *",
+      f_qual_select: "Select…",
+      opt_10: "10th Standard",
+      opt_12: "12th / Higher Secondary",
+      opt_dip: "Diploma / ITI",
+      opt_ug: "Undergraduate Degree",
+      opt_pg: "Postgraduate & Above",
+      f_msg: "Message / Batch Question (Optional)",
+      f_msg_ph: "Fee details, batch timing, or directions…",
+      f_submit: "Send Enquiry via WhatsApp",
+      map_tab_office: "Office",
+      map_tab_venue: "Training Venue",
+      map_directions: "Open in Google Maps ↗",
+    },
+
+    ta: {
+      nav_home: "முகப்பு",
+      nav_about: "நிறுவனம்",
+      nav_course: "பயிற்சி",
+      nav_gallery: "புகைப்படங்கள்",
+      nav_contact: "தொடர்பு",
+      nav_cta: "விசாரணை",
+      nav_menu: "பட்டியல்",
+      nav_close: "மூடு",
+      wa_direct: "நேரடி WhatsApp →",
+
+      teaser_title: "தங்கத்தின் மதிப்பு",
+      teaser_cta: "கீழே நகர்த்தவும்",
+
+      hero_title_a: "தங்கத்தின்",
+      hero_title_b: "உண்மை மதிப்பு",
+      hero_kicker: "நகை மதிப்பீடு பயிற்சி",
+      hero_desc:
+        "23 ஆண்டுகளுக்கும் மேலான வங்கி மற்றும் மதிப்பீட்டு அனுபவத்துடன் 3 நாள் நேரடி பயிற்சி வகுப்பு.",
+      hero_meta: "ஜனவரி 07–09, 2027 · வில்லிவாக்கம், சென்னை",
+      hero_cta_primary: "இடம் பதிவு செய்க",
+      hero_cta_secondary: "பாடத்திட்டம்",
+      hero_right_note:
+        "நம்பிக்கை • நுட்பம் • பயிற்சி. உரசுக்கல், எடை இயந்திரம், நுண்ணோக்கி மற்றும் சோதனை உப்புகளுடன் நேரடி பயிற்சி.",
+
+      stat_1_label: "நிறுவப்பட்ட ஆண்டு",
+      stat_1_note: "நேர்மையான மதிப்பீட்டு மரபு",
+      stat_2_label: "ஆண்டுகள் அனுபவம்",
+      stat_2_note: "தங்கம் தூய்மை & கடன் மதிப்பீடு",
+      stat_3_label: "மதிப்பீட்டாளர்கள்",
+      stat_3_note: "கூட்டுறவு, அரசு & தனியார்",
+      stat_4_label: "வங்கி அனுபவம்",
+      stat_4_note: "TNSC Bank · கண்காணிப்பு & கிளை",
+
+      vision_eyebrow: "எங்களைப் பற்றி",
+      vision_title: "<em>நம்பிக்கையால்</em> கட்டமைக்கப்பட்ட துல்லியம்.",
+      vision_lead:
+        "2009 முதல் சென்னையில் செயல்படும் 24 KT Gold Appraisal Training Institute, வங்கித் தரத்திற்கு ஏற்ற நேரடி நகை மதிப்பீட்டுப் பயிற்சியை வழங்குகிறது.",
+      vision_k: "நோக்கம் (Vision)",
+      vision_t: "தென்னிந்தியாவின் முதன்மை தங்க மதிப்பீட்டு மையம்",
+      vision_b:
+        "நம்பிக்கை • நுட்பம் • பயிற்சி என்ற கொள்கையின் கீழ் துல்லியமான, நேர்மையான மற்றும் தொழில்முறை மதிப்பீட்டுத் திறன்களை உருவாக்குதல்.",
+      mission_k: "இலக்கு (Mission)",
+      mission_t: "நேரடி கருவிகள். முழு நம்பிக்கை. சிறந்த வேலைவாய்ப்பு.",
+      mission_b:
+        "தங்கத்தின் உண்மையான மதிப்பைத் துல்லியமாகக் கணக்கிட்டு வங்கி, நிதி மற்றும் நகைத் துறையில் சிறந்த தொழில் வாழ்க்கையை அமைக்க உதவும் நடைமுறைப் பயிற்சி.",
+
+      pillar_1_t: "நம்பிக்கை",
+      pillar_1_d:
+        "வங்கி கண்காணிப்பு மற்றும் நகைக் கடன் கிளை அனுபவத்தால் வழிநடத்தப்படும் நேர்மையான அணுகுமுறை.",
+      pillar_2_t: "நுட்பம்",
+      pillar_2_d:
+        "உரசுக்கல், அமில சோதனை, உலோக அறிவியல் மற்றும் போலி நகை அடையாளம் காண்பதில் நேரடி பயிற்சி.",
+      pillar_3_t: "பயிற்சி",
+      pillar_3_d:
+        "தமிழ் மற்றும் ஆங்கிலத்தில் தெளிவாக நடத்தப்படும் 3 நாள் வேலைவாய்ப்பு மையமான பயிற்சி வகுப்பு.",
+
+      spec_eyebrow: "நகை வகைகள்",
+      spec_title: "நீங்கள் கற்றுக்கொள்ளும் நகை வகைகள்",
+      spec_sub:
+        "பழமையான கோவில் நகைகள் மற்றும் சங்கிலிகளின் தூய்மை & சேதாரக் கணக்கீடுகள்.",
+      spec_1: "பழமையான வளையல்கள்",
+      spec_2: "சாதாரண தங்க வளையல்கள்",
+      spec_3: "கடா & வகைகள்",
+      spec_4: "தங்கச் சங்கிலிகள்",
+      about_tab_1: "நிறுவனம்",
+      about_tab_2: "நோக்கம்",
+      about_tab_3: "இலக்கு",
+      about_bar_left: "நம்பிக்கை · நுட்பம் · பயிற்சி",
+      explore_about: "மேலும் அறிய",
+      explore_course: "முழு பாடத்திட்டம் காண்க",
+      explore_founder: "நிறுவனர் முழு விவரம்",
+      explore_gallery: "அனைத்து படங்களும் காண்க",
+
+      course_eyebrow: "3 நாள் தீவிர பயிற்சி",
+      course_title: "தங்க நகை மதிப்பீடு <em>பயிற்சி வகுப்பு</em>",
+      c_card1_k: "பகுதி 01",
+      c_card1_t: "தூய்மை & <em>அமில சோதனை</em>",
+      c_card1_d:
+        "உரசுக்கல் பயிற்சி, கேரட் பரிசோதனை (18K–24K) மற்றும் அடிப்படை உலோக அடையாளம் காண்பதில் நேரடி பயிற்சி.",
+      c_card2_k: "பகுதி 02",
+      c_card2_t: "போலி & <em>முலாம் கண்டறிதல்</em>",
+      c_card2_d:
+        "எலக்ட்ரோபிளேட்டிங், உள்ளீடற்ற வளையல்கள் மற்றும் நவீன போலி நகைகளை துல்லியமாகக் கண்டறியும் நுட்பங்கள்.",
+      c_card3_k: "பகுதி 03",
+      c_card3_t: "வங்கி கடன் <em>மதிப்பீடு</em>",
+      c_card3_d:
+        "மொத்த எடை, சேதாரக் கழிவுகள், நிகர தங்க எடை மற்றும் 75% வங்கி கடன் தொகை கணக்கீடு.",
+
+      founder_cap: "<strong>அ. ஜான் அந்தோணி ரமேஷ்</strong>B.Com., M.Sc.(Psy) · சென்னை",
+      founder_stamp_a: "23+ /",
+      founder_stamp_b: "2009",
+      founder_heading: "நிறுவனர்",
+      founder_sub: "அ. ஜான் அந்தோணி ரமேஷ் · 19 ஆண்டுகள் TNSC Bank",
+      founder_p1:
+        "TNSC வங்கியில் 19 ஆண்டுகள் (9 ஆண்டுகள் கண்காணிப்புப் பிரிவு மற்றும் 10 ஆண்டுகள் கிளை நகைக் கடன் அனுபவம்) உட்பட 23 ஆண்டுகளுக்கும் மேலான மதிப்பீட்டு அனுபவத்துடன், 2009-ல் 24 KT பயிற்சி நிறுவனத்தை நிறுவினார்.",
+      founder_p2:
+        "விராட் விஸ்வகர்ம சேவாலயா (2025 முதல்) மற்றும் EDII (2026) ஆகியவற்றில் பயிற்சியாளராகச் செயல்பட்டு, இதுவரை கூட்டுறவு, அரசு மற்றும் தனியார் நிறுவனங்களுக்காக 1,000-க்கும் மேற்பட்ட மதிப்பீட்டாளர்களை உருவாக்கியுள்ளார்.",
+
+      career_eyebrow: "வேலைவாய்ப்பு பாதைகள்",
+      career_title: "நேரடி <em>வேலைவாய்ப்புக்கு</em> ஏற்ற பயிற்சி",
+      career_1_t: "கூட்டுறவு வங்கிகள்",
+      career_1_d: "நகைக் கடன் சரிபார்ப்பு மற்றும் கிளை மதிப்பீட்டாளர் பணிகள்.",
+      career_2_t: "பொதுத்துறை வங்கிகள்",
+      career_2_d: "வங்கி மதிப்பீட்டுத் தரங்களுக்குத் தகுதியான பயிற்சி.",
+      career_3_t: "அடகு கடைகள்",
+      career_3_d: "துல்லிய தூய்மை சோதனை மற்றும் தினசரி மதிப்பீடு.",
+      career_4_t: "தனியார் நிதி நிறுவனங்கள்",
+      career_4_d: "தங்கக் கடன் NBFC மற்றும் தனியார் நிறுவனப் பணிகள்.",
+
+      gal_eyebrow: "பயிற்சி காட்சிகள்",
+      gal_title: "நேரடி வகுப்புகள். உண்மையான பயிற்சி.",
+      gal_sub: "பெரிதாகக் காண எந்தப் படத்தையும் கிளிக் செய்யவும்.",
+      gal_1: "உரசுக்கல் மற்றும் சோதனை தட்டு நேரடி பயிற்சி",
+      gal_2: "வகுப்பறை பாடம் — சேதாரம் & தூய்மைக் கணக்கீடு",
+      gal_3: "VVS 10th Batch — LTV & கடன் மதிப்பீட்டு வகுப்பு",
+      gal_4: "பயிற்சி கையேடுகளுடன் மாணவர்கள்",
+      gal_5: "பயிற்சி நிறைவு குழுப் புகைப்படம்",
+
+      enq_eyebrow: "முன்பதிவு தொடக்கம்",
+      enq_title: "உங்கள் <em>மதிப்பீட்டுப்</em> பயணத்தைத் தொடங்குங்கள்.",
+      enq_lead:
+        "அடுத்த 3 நாள் வகுப்பு: ஜனவரி 07, 08, 09, 2027 — வில்லிவாக்கம், சென்னை. கட்டணம் மற்றும் முன்பதிவுக்கு தொடர்பு கொள்ளவும்.",
+      enq_cta_page: "தொடர்பு பக்கத்திற்குச் செல்ல",
+      enq_cta_wa: "WhatsApp-ல் பேசவும்",
+
+      footer_desc:
+        "2009 முதல் சென்னையில் நேர்மையான தங்க நகை மதிப்பீட்டுப் பயிற்சி. நம்பிக்கை • நுட்பம் • பயிற்சி.",
+      footer_links_t: "இணைப்புகள்",
+      footer_contact_t: "தொடர்பு",
+      footer_top: "தொடக்கத்திற்கு ↑",
+      footer_copy:
+        "© 2026 24 KT Gold Appraisal Training Institute. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
+
+      /* About Page (about.html) */
+      ab_hello: "வணக்கம்,",
+      ab_name: "அ. ஜான் அந்தோணி ரமேஷ்",
+      ab_tag1: "நிறுவனர் & தலைமை ஆசிரியர்",
+      ab_tag2: "19 ஆண்டுகள் TNSC BANK",
+      ab_tag3: "1,000+ மதிப்பீட்டாளர்கள் உருவாக்கம்",
+      ab_story_t: "நம்பிக்கையால் கட்டமைக்கப்பட்ட <em>துல்லியம்</em>.",
+      ab_story_p1:
+        "2009-ல் 24 KT தங்க நகை மதிப்பீடு பயிற்சி நிறுவனத்தைத் தொடங்குவதற்கு முன், அ. ஜான் அந்தோணி ரமேஷ் (B.Com., M.Sc.Psy) TNSC வங்கியில் 19 ஆண்டுகள் பணியாற்றினார் — 10 ஆண்டுகள் கிளை நகைக் கடன் அனுபவமும் 9 ஆண்டுகள் கண்காணிப்புப் பிரிவில் போலி நகை கண்டறிதல் அனுபவமும் கொண்டவர்.",
+      ab_story_p2:
+        "23 ஆண்டுகளுக்கும் மேலான மதிப்பீட்டு அனுபவத்துடன், விராட் விஸ்வகர்ம சேவாலயா (2025 முதல்) மற்றும் EDII (2026) ஆகியவற்றில் தொடர்ந்து பயிற்சி வகுப்புகளை நடத்தி வருகிறார்.",
+      ab_cta_course: "3 நாள் பயிற்சி & பாடத்திட்டம் காண்க →",
+      vision_k: "நோக்கம் (Vision)",
+      vision_t: "தென்னிந்தியாவின் முதன்மை தங்க மதிப்பீட்டு மையம்",
+      vision_b:
+        "நம்பிக்கை • நுட்பம் • பயிற்சி என்ற கொள்கையின் கீழ் துல்லியமான, நேர்மையான மற்றும் தொழில்முறை மதிப்பீட்டுத் திறன்களை உருவாக்குதல்.",
+      mission_k: "இலக்கு (Mission)",
+      mission_t: "நேரடி கருவிகள். முழு நம்பிக்கை. சிறந்த வேலைவாய்ப்பு.",
+      mission_b:
+        "தங்கத்தின் உண்மையான மதிப்பைத் துல்லியமாகக் கணக்கிட்டு வங்கி, நிதி மற்றும் நகைத் துறையில் சிறந்த தொழில் வாழ்க்கையை அமைக்க உதவும் நடைமுறைப் பயிற்சி.",
+      ab_exp_k: "அனுபவப் பதிவு",
+      ab_exp_t: "23+ ஆண்டுகால <em>உண்மை அனுபவம்</em>",
+      led_1_t: "2026",
+      led_1_r: "நகை மதிப்பீட்டாளர் பயிற்சியாளர் — EDII",
+      led_1_s: "தொழில்முனைவோர் மேம்பாடு மற்றும் புத்தாக்க நிறுவனம்",
+      led_2_t: "2025 – தற்போது",
+      led_2_r: "நகை மதிப்பீட்டாளர் பயிற்சியாளர் — விராட் விஸ்வகர்ம சேவாலயா",
+      led_2_s: "சென்னையில் தொடர்ந்து நடைபெறும் பயிற்சித் தொகுதிகள்",
+      led_3_t: "19 ஆண்டுகள்",
+      led_3_r: "வங்கி அனுபவம் — TNSC Bank",
+      led_3_s: "9 ஆண்டுகள் கண்காணிப்புப் பிரிவு · 10 ஆண்டுகள் கிளை நகைக் கடன்",
+      led_4_t: "சிறப்புத் துறை",
+      led_4_r: "தூய்மை சோதனை & போலி நகை கண்டறிதல்",
+      led_4_s: "கூட்டுறவு, அரசு மற்றும் தனியார் நிறுவனங்களுக்காக 1,000-க்கும் மேற்பட்ட மதிப்பீட்டாளர்கள்",
+
+      /* Course Page (course.html) */
+      cr_hero_kicker: "3 நாள் தீவிர பயிற்சி · ஜனவரி 07–09, 2027",
+      cr_hero_title: "தங்க நகை மதிப்பீடு<br /><em>&amp; தூய்மை</em> பயிற்சி",
+      cr_hero_note:
+        "உரசுக்கல் பயிற்சி, அமில சோதனை, சேதாரக் கணக்கீடு மற்றும் போலி நகை அடையாளம் காணுதலைக் கற்பிக்கும் 3 நாள் தீவிர நேரடி பயிற்சி வகுப்பு.",
+      cr_spec_1_k: "கால அளவு",
+      cr_spec_1_v: "3 நாட்கள் · காலை 10 – மாலை 5",
+      cr_spec_2_k: "கல்வித் தகுதி",
+      cr_spec_2_v: "வயது 18+ · 10-ஆம் வகுப்பு & மேல்",
+      cr_spec_3_k: "இடம்",
+      cr_spec_3_v: "வில்லிவாக்கம், சென்னை",
+      cr_hero_btn: "வகுப்பில் இணைய பதிவு செய்க",
+      cr_hero_syl: "08 பாடத்திட்டங்கள் ↓",
+      cr_eyebrow: "ஜனவரி 07, 08 & 09, 2027 · காலை 10 – மாலை 5 · வில்லிவாக்கம், சென்னை",
+      cr_lead_title:
+        "24 KT பயிற்சி மையத்தில் உண்மையான சோதனைக் கருவிகளுடன் <em>துல்லியமாகவும் நேர்மையாகவும்</em> கற்றுக்கொள்ளுங்கள்",
+      cr_sub_p1:
+        "உரசுக்கல், துல்லிய எடை இயந்திரம், நுண்ணோக்கி மற்றும் சோதனை உப்புகள் மூலம் 18K–24K தங்கத்தையும் போலி நகைகளையும் பிரித்துப் பார்க்கப் பயிற்சி பெறுங்கள்.",
+      cr_sub_p2:
+        "வயது 18+ மற்றும் 10-ஆம் வகுப்பு தேர்ச்சி பெற்றவர்கள் சேரலாம். ஆதார் நகல், கல்விச் சான்றிதழ் மற்றும் 2 புகைப்படங்களுடன் பதிவு செய்யவும்.",
+      cr_sub_cta: "கட்டணம் & இட விவரம் கேட்க →",
+      cr_trio_note:
+        "ஒவ்வொரு தொகுதியும் வங்கி LTV கணக்கீடுகளுடன் நேரடி உரசுக்கல் மற்றும் நகை பரிசோதனையை இணைத்து நடத்தப்படுகிறது.",
+      cov_eyebrow: "முழு பாடத்திட்டம் · 08 முக்கிய பகுதிகள்",
+      cov_title: "நீங்கள் <em>கற்றுக்கொள்வது</em>",
+      cov_prog_label: "பயிற்சி பகுதிகள்",
+      cr_adm_k: "சேர்க்கை & பதிவு",
+      cr_adm_t: "அடுத்த வகுப்பில் <em>இணையத் தயாரா?</em>",
+      cr_adm_sub:
+        "அடுத்த 3 நாள் பயிற்சி: ஜனவரி 07, 08 & 09, 2027 (காலை 10 – மாலை 5), வில்லிவாக்கம், சென்னை — கூட்டுறவு வங்கிகள், பொதுத்துறை வங்கிகள் மற்றும் நிதி நிறுவன வேலைவாய்ப்புகளுக்கு தயார்படுத்துகிறது.",
+      cr_doc_1: "ஆதார் அட்டை நகல்",
+      cr_doc_2: "கல்வித் தகுதிச் சான்றிதழ் (10-ஆம் வகுப்பு அல்லது மேல்)",
+      cr_doc_3: "2 பாஸ்போர்ட் அளவு புகைப்படங்கள் · வயது 18+",
+      cr_adm_cta: "இடத்தை முன்பதிவு செய்க",
+      syl_1_t: "தங்க நகைகள் சேதாரம் (Gold Jewels Wastage)",
+      syl_1_d:
+        "சேதாரம், கல்/எனாமல் கழிவுகள் மற்றும் வங்கி/அடகு கடைகளில் மதிப்பீட்டின் போது பயன்படுத்தப்படும் நடைமுறைக் கணக்கீடுகள்.",
+      syl_2_t: "உரசு பயிற்சி (Rubbing Practice)",
+      syl_2_d:
+        "நகைக்கு சேதம் இல்லாமல் உரசுக்கல்லில் சரியான கோணம் மற்றும் அழுத்தத்துடன் கோடு இழுக்கும் நேரடி பயிற்சி.",
+      syl_3_t: "கேரட் அடையாளம் & அமில சோதனை",
+      syl_3_d:
+        "18K, 20K, 22K மற்றும் 24K தங்கத் தரங்களை சோதனை அமிலங்கள் மற்றும் உப்புகள் மூலம் துல்லியமாக அறிதல்.",
+      syl_4_t: "விலைமதிப்பற்ற & அடிப்படை உலோக அடையாளம்",
+      syl_4_d:
+        "தங்கம், வெள்ளி, பித்தளை, செம்பு மற்றும் கலப்பு உலோகங்களை நேரடி சோதனைகள் மூலம் வேறுபடுத்தி அறிதல்.",
+      syl_5_t: "முலாம் பூசுதல் & போலி நகை அடையாளம்",
+      syl_5_d:
+        "எலக்ட்ரோபிளேட்டிங், கனமான பற்றவைப்புகள் மற்றும் நவீன போலி நகைகளை துல்லியமாகக் கண்டறியும் முறைகள்.",
+      syl_6_t: "தங்கத்தின் அடிப்படை உலோகவியல்",
+      syl_6_d:
+        "உலோகக் கலவைகள், உருகுநிலை, ஹால்மார்க் அறிவு மற்றும் நிறம்/எடை மாற்றங்களைப் புரிந்துகொள்ளுதல்.",
+      syl_7_t: "வழக்கத்திற்கு மாறான நகைகளில் உள்ள அபாயம்",
+      syl_7_d:
+        "உள்ளீடற்ற வளையல்கள், எனாமல் வேலைப்பாடு, மெழுகு நிரப்பப்பட்ட மற்றும் அதிக கல் பதித்த நகைகளின் இடர் மதிப்பீடு.",
+      syl_8_t: "மொத்த எடை & நிகர எடை கணக்கீடு",
+      syl_8_d:
+        "மொத்த எடை, கழிவுகள், நிகர எடை, கேரட் மாற்றம் மற்றும் 75% வங்கி கடன் தொகை கணக்கிடும் முழு முறை.",
+
+      /* Contact Page (contact.html) */
+      ct_eyebrow: "முன்பதிவு தொடக்கம் · ஜனவரி 07–09, 2027",
+      ct_title: "உங்கள் மதிப்பீட்டுப் பயணம்<br /><em>இங்கே தொடங்குகிறது</em>",
+      ct_sub:
+        "பயிற்சி கட்டணம், இட இருப்பு மற்றும் வில்லிவாக்கம் வழி விவரங்களுக்கு நேரடியாகத் தொடர்பு கொள்ளவும்.",
+      ct_card_t: "தொடர்பு விவரம்",
+      ct_phone_sub: "நேரடி அழைப்பு & WhatsApp முன்பதிவு",
+      ct_email_sub: "அதிகாரப்பூர்வ மின்னஞ்சல்",
+      ct_venue_val: "வில்லிவாக்கம், சென்னை",
+      ct_venue_sub: "3 நாள் பயிற்சி இடம் · காலை 10 – மாலை 5",
+      ct_office_val: "17/85, நேரு தெரு, வெங்கடேஸ்வரா நகர்",
+      ct_office_sub: "கொளத்தூர், சென்னை – 600099 (அலுவலகம்)",
+      ct_docs_val: "தகுதி: வயது 18+ · 10-ஆம் வகுப்பு & மேல்",
+      ct_docs_sub: "ஆதார் நகல், கல்விச் சான்று & 2 புகைப்படங்கள்",
+      ct_form_k: "நேரடி முன்பதிவு",
+      ct_form_t: "விசாரணை அனுப்பவும்",
+      ct_form_s:
+        "உங்கள் விவரங்களை நிரப்பவும் — +91 9944773929 என்ற WhatsApp எண்ணுக்கு தயாரான செய்தியுடன் திறக்கும்.",
+      f_name: "முழுப் பெயர் *",
+      f_name_ph: "உதா. கார்த்திக்",
+      f_phone: "கைபேசி / WhatsApp எண் *",
+      f_phone_ph: "உதா. 98400 12345",
+      f_age: "வயது (18+) *",
+      f_qual: "கல்வித் தகுதி *",
+      f_qual_select: "தேர்ந்தெடுக்கவும்…",
+      opt_10: "10-ஆம் வகுப்பு",
+      opt_12: "12-ஆம் வகுப்பு",
+      opt_dip: "டிப்ளமோ / ITI",
+      opt_ug: "இளங்கலை பட்டம்",
+      opt_pg: "முதுகலை & மேல்",
+      f_msg: "கூடுதல் தகவல் (விருப்பத்திற்குரியது)",
+      f_msg_ph: "கட்டண விவரம், வகுப்பு நேரம் அல்லது கேள்விகள்…",
+      f_submit: "WhatsApp-ல் அனுப்பவும்",
+      map_tab_office: "அலுவலகம்",
+      map_tab_venue: "பயிற்சி இடம்",
+      map_directions: "Google Maps-ல் பார்க்க ↗",
+    },
+  };
+
+  /* Input Modality */
+  document.addEventListener(
+    "pointerdown",
+    () => (document.documentElement.dataset.input = "pointer"),
+    { passive: true }
+  );
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Tab") document.documentElement.dataset.input = "keyboard";
+  });
+
+  let syncSlideLabel = null;
+  let syncAboutRef = null;
+  const slideSyncCallbacks = [];
+
+  /* Language Switcher */
+  const applyLang = (lang) => {
+    const dict = I18N[lang] || I18N.en;
+    document.documentElement.lang = lang === "ta" ? "ta" : "en";
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.dataset.i18n;
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+      const key = el.dataset.i18nHtml;
+      if (dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
+      const key = el.dataset.i18nPh;
+      if (dict[key] !== undefined) el.setAttribute("placeholder", dict[key]);
+    });
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      const active = btn.dataset.lang === lang;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    try {
+      localStorage.setItem(LANG_KEY, lang);
+    } catch {}
+    moveNavIndicator();
+    if (syncSlideLabel) syncSlideLabel();
+    if (syncAboutRef) syncAboutRef();
+  };
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+  });
+
+  /* Gliding Indicator inside Floating Pill Navbar */
+  const pillNav = document.getElementById("pillNav");
+  const navIndicator = document.getElementById("navIndicator");
+  const navLinks = Array.from(document.querySelectorAll(".pill-nav__link"));
+  const linksWrap = document.querySelector(".pill-nav__links");
+
+  function moveNavIndicator(targetEl) {
+    if (!navIndicator || !linksWrap) return;
+    const el =
+      targetEl || navLinks.find((l) => l.classList.contains("is-active"));
+    if (!el || el.offsetWidth === 0) {
+      navIndicator.style.opacity = "0";
+      return;
+    }
+    const wrapRect = linksWrap.getBoundingClientRect();
+    const elRect = el.getBoundingClientRect();
+    navIndicator.style.width = `${elRect.width}px`;
+    navIndicator.style.transform = `translate3d(${
+      elRect.left - wrapRect.left
+    }px, -50%, 0)`;
+    navIndicator.style.opacity = "1";
+  }
+
+  navLinks.forEach((link) => {
+    link.addEventListener("mouseenter", () => moveNavIndicator(link));
+  });
+  linksWrap?.addEventListener("mouseleave", () => moveNavIndicator());
+  window.addEventListener("resize", () => moveNavIndicator(), { passive: true });
+  document.fonts?.ready.then(() => moveNavIndicator());
+
+  /* Restore language */
+  let initialLang = "en";
+  try {
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved === "ta" || saved === "en") initialLang = saved;
+  } catch {}
+  applyLang(initialLang);
+
+  /* Automatic Minimal Thirukkural Intro -> Parallax Hero Opening */
+  const prefersReduced = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+  const introOverlay = document.getElementById("introOverlay");
+  const kuralWrap = document.getElementById("kuralOnly");
+  const heroStage = document.getElementById("heroStage");
+  const heroLeft = document.querySelector(".hero-c__left");
+  const heroCenter = document.querySelector(".hero-c__center");
+  const heroRight = document.querySelector(".hero-c__right");
+  const progressBar = document.getElementById("scrollProgress");
+  const waFloat = document.querySelector(".wa-float");
+
+  let heroCurtainsPlayed = false;
+  const revealHeroCurtains = () => {
+    if (heroCurtainsPlayed) return;
+    heroCurtainsPlayed = true;
+    document.querySelectorAll(".hero-c .img-reveal").forEach((el, i) => {
+      playCurtainReveal(el, i * 0.11);
+    });
+  };
+
+  /* Solid Color Down → Top Curtain Reveal Helper (smooth eased 0.72s) */
+  const playCurtainReveal = (container, delay = 0) => {
+    if (!container || container.dataset.revealed === "1") return;
+    container.dataset.revealed = "1";
+    const curtain = container.querySelector(".img-reveal__curtain");
+    const img = container.querySelector("img");
+    if (prefersReduced) {
+      container.classList.add("is-revealed");
+      return;
+    }
+    if (window.gsap && curtain) {
+      gsap.fromTo(
+        curtain,
+        { scaleY: 1, autoAlpha: 1, transformOrigin: "top center" },
+        {
+          scaleY: 0,
+          duration: 0.72,
+          delay,
+          ease: "power3.inOut",
+          onComplete: () => gsap.set(curtain, { autoAlpha: 0 }),
+        }
+      );
+      if (img) {
+        gsap.fromTo(
+          img,
+          { scale: 1.08 },
+          {
+            scale: 1,
+            duration: 0.9,
+            delay: delay + 0.02,
+            ease: "power3.out",
+          }
+        );
+      }
+    } else {
+      setTimeout(() => container.classList.add("is-revealed"), delay * 1000);
+    }
+  };
+
+  const unlockScrollAndShowHero = () => {
+    document.documentElement.classList.remove("intro-active");
+    if (introOverlay) introOverlay.classList.add("is-done");
+    revealHeroCurtains();
+    updateScroll();
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  };
+
+  const playAutoIntro = () => {
+    if (!introOverlay || prefersReduced) {
+      unlockScrollAndShowHero();
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+    document.documentElement.classList.add("intro-active");
+    introOverlay.classList.remove("is-done");
+    heroCurtainsPlayed = false;
+
+    // Reset hero curtains if replaying
+    document.querySelectorAll(".hero-c .img-reveal").forEach((el) => {
+      delete el.dataset.revealed;
+      el.classList.remove("is-revealed");
+      const c = el.querySelector(".img-reveal__curtain");
+      if (c && window.gsap) gsap.set(c, { scaleY: 1, autoAlpha: 1 });
+    });
+
+    if (window.gsap) {
+      gsap.set(introOverlay, { yPercent: 0, autoAlpha: 1 });
+      if (kuralWrap) gsap.set(kuralWrap, { y: 0, scale: 1, autoAlpha: 1 });
+      if (heroStage) gsap.set(heroStage, { yPercent: 100 });
+      if (heroLeft) gsap.set(heroLeft, { y: 42 });
+      if (heroCenter) gsap.set(heroCenter, { y: 78 });
+      if (heroRight) gsap.set(heroRight, { y: 112 });
+
+      // Zero wait — the exact moment the Thirukkural finishes rising (1.68s),
+      // smoothly lift into the full Hero with layered column parallax!
+      const tl = gsap.timeline({
+        delay: 1.68,
+        onComplete: () => {
+          gsap.set([heroStage, heroLeft, heroCenter, heroRight], {
+            clearProps: "transform",
+          });
+          unlockScrollAndShowHero();
+        },
+      });
+
+      // Thirukkural drifts upward & fades gently (parallax depth)
+      if (kuralWrap) {
+        tl.to(
+          kuralWrap,
+          {
+            y: -110,
+            scale: 0.93,
+            autoAlpha: 0,
+            duration: 1.45,
+            ease: "power2.inOut",
+          },
+          0
+        );
+      }
+      // Paper curtain lifts smoothly upward immediately
+      tl.to(
+        introOverlay,
+        {
+          yPercent: -100,
+          duration: 1.85,
+          ease: "power3.inOut",
+        },
+        0
+      );
+      // Hero stage glides up in sync with staggered column parallax
+      if (heroStage) {
+        tl.to(
+          heroStage,
+          {
+            yPercent: 0,
+            duration: 1.85,
+            ease: "power3.inOut",
+          },
+          0
+        );
+      }
+      if (heroLeft) {
+        tl.to(heroLeft, { y: 0, duration: 1.9, ease: "power2.out" }, 0.16);
+      }
+      if (heroCenter) {
+        tl.to(heroCenter, { y: 0, duration: 2.05, ease: "power2.out" }, 0.24);
+      }
+      if (heroRight) {
+        tl.to(heroRight, { y: 0, duration: 2.15, ease: "power2.out" }, 0.34);
+      }
+      // Start Hero image curtains gently as columns glide into view
+      tl.add(() => revealHeroCurtains(), 0.97);
+    } else {
+      // Simple CSS fallback if GSAP CDN unavailable
+      setTimeout(() => {
+        introOverlay.style.transition =
+          "transform 1.4s cubic-bezier(0.76,0,0.24,1)";
+        introOverlay.style.transform = "translateY(-100%)";
+        setTimeout(unlockScrollAndShowHero, 1420);
+      }, 1680);
+    }
+  };
+
+  /* Smooth scroll-to-top / replay opening */
+  document.querySelectorAll('a[href="#home"]').forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+  document.getElementById("backToOpening")?.addEventListener("click", () => {
+    playAutoIntro();
+  });
+
+  /* Scroll Progress, Nav Highlight & WhatsApp Visibility */
+  const updateScroll = () => {
+    const y = window.scrollY;
+    const docH =
+      document.documentElement.scrollHeight - window.innerHeight || 1;
+    if (progressBar) {
+      progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, y / docH))})`;
+    }
+    pillNav?.classList.toggle("is-scrolled", y > 40);
+    waFloat?.classList.toggle("is-hidden", y < 60 && document.documentElement.classList.contains("intro-active"));
+
+    const marker = y + window.innerHeight * 0.42;
+    let currentSec = "";
+    const isHomePage = Boolean(document.getElementById("heroStage"));
+    if (isHomePage) {
+      for (const id of ["about", "course", "gallery", "enquire"]) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= marker) currentSec = id;
+      }
+      navLinks.forEach((l) => {
+        const href = l.getAttribute("href") || "";
+        const slug = href.replace(".html", "").replace("#", "");
+        l.classList.toggle("is-active", slug === currentSec);
+      });
+    }
+    moveNavIndicator();
+    if (syncSlideLabel) syncSlideLabel();
+    if (syncAboutRef) syncAboutRef();
+  };
+  window.addEventListener("scroll", updateScroll, { passive: true });
+  window.addEventListener("resize", updateScroll, { passive: true });
+  updateScroll();
+
+  /* Minimal Editorial "Who We Are" Interactive Story Switcher (01/03) */
+  const ABOUT_STORIES = [
+    {
+      tag: "ESTD 2009",
+      src: "images/training-theory-1.webp",
+      alt: "Gold appraisal classroom session at 24 KT Institute",
+      l1_en: "Who we",
+      l2_en: "are",
+      desc_en:
+        "Established in 2009 in Chennai, 24 KT Gold Appraisal Training Institute turns hands-on gold testing into trusted, bank-ready skill.",
+      l1_ta: "நாங்கள்",
+      l2_ta: "யார்",
+      desc_ta:
+        "2009 முதல் சென்னையில் செயல்படும் 24 KT நிறுவனம், வங்கித் தரத்திற்கு ஏற்ற நேரடி தங்க நகை மதிப்பீட்டுப் பயிற்சியை வழங்குகிறது.",
+    },
+    {
+      tag: "VISION",
+      src: "images/training-practical.webp",
+      alt: "Hands-on touchstone and acid testing demonstration",
+      l1_en: "Our",
+      l2_en: "vision",
+      desc_en:
+        "To be South India's premier gold appraisal center — empowering individuals with accurate, ethical, industry-standard valuation skills.",
+      l1_ta: "எங்கள்",
+      l2_ta: "நோக்கம்",
+      desc_ta:
+        "துல்லியமான, நேர்மையான மற்றும் தொழில்முறை மதிப்பீட்டுத் திறன்களை உருவாக்கும் தென்னிந்தியாவின் முதன்மை பயிற்சி மையமாகத் திகழ்வது.",
+    },
+    {
+      tag: "MISSION",
+      src: "images/training-theory-2.webp",
+      alt: "Students practicing bank loan appraisal calculations",
+      l1_en: "Our",
+      l2_en: "mission",
+      desc_en:
+        "To equip aspiring professionals through real tools and practical training to build confident careers in banking, finance, and jewelry.",
+      l1_ta: "எங்கள்",
+      l2_ta: "இலக்கு",
+      desc_ta:
+        "நேரடி கருவிகள் மற்றும் நடைமுறைப் பயிற்சி மூலம் வங்கி, நிதி மற்றும் நகைத் துறையில் சிறந்த தொழில் வாழ்க்கையை உருவாக்குவது.",
+    },
+  ];
+  let aboutIdx = 0;
+  const aboutCountEl = document.getElementById("aboutCount");
+  const aboutLine1El = document.getElementById("aboutLine1");
+  const aboutLine2El = document.getElementById("aboutLine2");
+  const aboutDescEl = document.getElementById("aboutDesc");
+  const aboutTagEl = document.getElementById("aboutPhotoTag");
+  const aboutPhotoEl = document.getElementById("aboutPhotoImg");
+  const aboutTabCurtain = document.getElementById("aboutTabCurtain");
+  const aboutTabLine = document.getElementById("aboutTabLine");
+  const aboutTabs = Array.from(document.querySelectorAll(".about-min__tab"));
+
+  const moveAboutTabLine = (instant = false) => {
+    const active = aboutTabs[aboutIdx];
+    if (!aboutTabLine || !active) return;
+    const x = active.offsetLeft;
+    const w = active.offsetWidth;
+    if (window.gsap && !instant && !prefersReduced) {
+      gsap.to(aboutTabLine, { x, width: w, duration: 0.45, ease: "power3.out" });
+    } else if (window.gsap) {
+      gsap.set(aboutTabLine, { x, width: w });
+    } else {
+      aboutTabLine.style.transform = `translateX(${x}px)`;
+      aboutTabLine.style.width = `${w}px`;
+    }
+  };
+  window.addEventListener("resize", () => moveAboutTabLine(true), { passive: true });
+  document.fonts?.ready.then(() => moveAboutTabLine(true));
+
+  let aboutAnimating = false;
+  const renderAboutStory = (animate = false) => {
+    const item = ABOUT_STORIES[aboutIdx];
+    if (!item) return;
+    const isTa = document.documentElement.lang === "ta";
+    const applyText = () => {
+      if (aboutCountEl) aboutCountEl.textContent = `0${aboutIdx + 1} / 03`;
+      if (aboutTagEl) aboutTagEl.textContent = item.tag === "ESTD 2009" ? "ESTD 2009 · Chennai" : `${item.tag} · 24 KT`;
+      if (aboutLine1El) aboutLine1El.textContent = isTa ? item.l1_ta : item.l1_en;
+      if (aboutLine2El) aboutLine2El.textContent = isTa ? item.l2_ta : item.l2_en;
+      if (aboutDescEl) aboutDescEl.textContent = isTa ? item.desc_ta : item.desc_en;
+      aboutTabs.forEach((t, i) => {
+        const active = i === aboutIdx;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      moveAboutTabLine(!animate);
+    };
+    const applyPhoto = () => {
+      if (aboutPhotoEl && aboutPhotoEl.getAttribute("src") !== item.src) {
+        aboutPhotoEl.src = item.src;
+        aboutPhotoEl.alt = item.alt;
+      }
+    };
+
+    if (animate && window.gsap && !prefersReduced) {
+      if (aboutAnimating) return;
+      aboutAnimating = true;
+      // Awwwards masked headline exit + crisp burgundy photo curtain wipe!
+      const tl = gsap.timeline({ onComplete: () => { aboutAnimating = false; } });
+      if (aboutTabCurtain) {
+        tl.fromTo(
+          aboutTabCurtain,
+          { scaleY: 0, transformOrigin: "bottom center" },
+          { scaleY: 1, duration: 0.36, ease: "power3.inOut" },
+          0
+        )
+          .add(applyPhoto, 0.36)
+          .set(aboutTabCurtain, { transformOrigin: "top center" }, 0.36)
+          .to(aboutTabCurtain, { scaleY: 0, duration: 0.48, ease: "power3.inOut" }, 0.42);
+      } else {
+        applyPhoto();
+      }
+      tl.to(
+        [aboutLine1El, aboutLine2El],
+        { yPercent: -108, duration: 0.32, stagger: 0.05, ease: "power3.in" },
+        0
+      )
+        .to(aboutDescEl, { y: -12, opacity: 0, duration: 0.25, ease: "power2.in" }, 0)
+        .add(applyText, 0.34)
+        .fromTo(
+          [aboutLine1El, aboutLine2El],
+          { yPercent: 112 },
+          { yPercent: 0, duration: 0.72, stagger: 0.08, ease: "power4.out" },
+          0.38
+        )
+        .fromTo(
+          aboutDescEl,
+          { y: 18, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.62, ease: "power3.out" },
+          0.46
+        );
+      if (aboutPhotoEl) {
+        tl.fromTo(aboutPhotoEl, { scale: 1.09 }, { scale: 1, duration: 0.85, ease: "power3.out" }, 0.38);
+      }
+    } else {
+      applyPhoto();
+      applyText();
+    }
+  };
+  aboutTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const nextIdx = Number(tab.dataset.aboutIdx);
+      if (nextIdx === aboutIdx) return;
+      aboutIdx = nextIdx;
+      renderAboutStory(true);
+    });
+  });
+  syncAboutRef = () => renderAboutStory(false);
+  renderAboutStory(false);
+
+  /* GSAP + ScrollTrigger Motion Choreography */
+  const initGSAP = () => {
+    if (!window.gsap || !window.ScrollTrigger || prefersReduced) {
+      document.querySelectorAll(".reveal").forEach((el) =>
+        el.classList.add("is-visible")
+      );
+      document
+        .querySelectorAll(".img-reveal:not(.hero-c .img-reveal)")
+        .forEach((el) => el.classList.add("is-revealed"));
+      document
+        .querySelectorAll(".coverage-item")
+        .forEach((el) => el.classList.add("is-progressed"));
+      const sylCountFallback = document.getElementById("syllabusCount");
+      const sylPctFallback = document.getElementById("syllabusPct");
+      if (sylCountFallback) sylCountFallback.textContent = "08";
+      if (sylPctFallback) sylPctFallback.textContent = "100%";
+      return;
+    }
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Every non-hero image gets the solid color DOWN -> TOP curtain wipe!
+    document.querySelectorAll(".img-reveal").forEach((el) => {
+      if (el.closest(".hero-c")) return;
+      ScrollTrigger.create({
+        trigger: el,
+        start: "top 96%",
+        once: true,
+        onEnter: () => playCurtainReveal(el, 0),
+      });
+    });
+
+    // Awwwards-grade "Who We Are" GSAP Entrance + Scrubbed Parallax!
+    if (document.getElementById("about")) {
+      const aboutTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#about",
+          start: "top 75%",
+          once: true,
+        },
+      });
+      aboutTl
+        .from(".about-min__controls", {
+          y: 18,
+          opacity: 0,
+          duration: 0.65,
+          ease: "power3.out",
+        })
+        .from(
+          [".about-min__line1", ".about-min__line2"],
+          {
+            yPercent: 112,
+            duration: 0.95,
+            stagger: 0.11,
+            ease: "power4.out",
+          },
+          0.08
+        )
+        .from(
+          ".about-min__desc",
+          {
+            y: 22,
+            opacity: 0,
+            duration: 0.75,
+            ease: "power3.out",
+          },
+          0.26
+        )
+        .from(
+          ".about-min__eyebrow",
+          {
+            y: 12,
+            opacity: 0,
+            duration: 0.6,
+            ease: "power3.out",
+          },
+          0.08
+        );
+
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 961px)", () => {
+        gsap.fromTo(
+          "#aboutMainPhoto",
+          { y: 34 },
+          {
+            y: -26,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#about",
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.75,
+            },
+          }
+        );
+        gsap.fromTo(
+          "#aboutSidePhoto",
+          { y: 58 },
+          {
+            y: -48,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#about",
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.75,
+            },
+          }
+        );
+        gsap.fromTo(
+          "#aboutLine1",
+          { x: -12 },
+          {
+            x: 10,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#about",
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.75,
+            },
+          }
+        );
+        gsap.fromTo(
+          "#aboutLine2",
+          { x: 14 },
+          {
+            x: -8,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#about",
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.75,
+            },
+          }
+        );
+      });
+    }
+
+    // Real ScrollTrigger Parallax on the Hero center haram & right photos!
+    if (document.getElementById("home") && window.innerWidth > 960) {
+      gsap.to("#heroHaramImg", {
+        y: -58,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#home",
+          start: "top top",
+          end: "bottom top",
+          scrub: 0.6,
+        },
+      });
+      gsap.to(".hero-c__stack", {
+        y: -36,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#home",
+          start: "top top",
+          end: "bottom top",
+          scrub: 0.6,
+        },
+      });
+    }
+
+    // Founder Editorial Section ("THE FOUNDER")
+    if (document.getElementById("founder") && document.getElementById("founderRule")) {
+      const founderTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#founder",
+          start: "top 75%",
+          once: true,
+        },
+      });
+      founderTl
+        .from("#founderRule", {
+          scaleX: 0,
+          duration: 0.95,
+          ease: "power3.inOut",
+        })
+        .from(
+          "#founderHeading",
+          {
+            yPercent: 112,
+            duration: 0.85,
+            ease: "power4.out",
+          },
+          0.15
+        )
+        .from(
+          "#founderSub",
+          {
+            y: 16,
+            opacity: 0,
+            duration: 0.65,
+            ease: "power3.out",
+          },
+          0.28
+        )
+        .from(
+          [".founder-ed__p", "#founder .explore-row"],
+          {
+            y: 22,
+            opacity: 0,
+            duration: 0.72,
+            stagger: 0.12,
+            ease: "power3.out",
+          },
+          0.36
+        )
+        .from(
+          [".founder-ed__cap", ".founder-ed__stamp"],
+          {
+            y: 16,
+            opacity: 0,
+            duration: 0.65,
+            stagger: 0.1,
+            ease: "power3.out",
+          },
+          0.22
+        );
+
+      const mmFounder = gsap.matchMedia();
+      mmFounder.add("(min-width: 961px)", () => {
+        gsap.fromTo(
+          "#founderLeft",
+          { y: 26 },
+          {
+            y: -22,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#founder",
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.8,
+            },
+          }
+        );
+      });
+    }
+
+    // Dedicated About Page (about.html) GSAP Entrance
+    if (document.querySelector(".olivia-hero")) {
+      gsap.from(".olivia-hello", {
+        x: -24,
+        opacity: 0,
+        duration: 0.85,
+        ease: "power3.out",
+      });
+      gsap.from(".olivia-name", {
+        x: 24,
+        opacity: 0,
+        duration: 0.9,
+        delay: 0.15,
+        ease: "power3.out",
+      });
+      gsap.from(".olivia-tags span", {
+        y: 12,
+        opacity: 0,
+        stagger: 0.08,
+        duration: 0.6,
+        delay: 0.25,
+        ease: "power2.out",
+      });
+    }
+
+    // Dedicated Course Page (course.html) GSAP Entrance & Syllabus Progress
+    if (document.querySelector(".course-hero")) {
+      gsap.from(
+        [".course-hero__copy .eyebrow", ".course-hero__title", ".course-hero__note", ".course-hero__specs", ".course-hero__actions"],
+        {
+          y: 22,
+          opacity: 0,
+          stagger: 0.08,
+          duration: 0.85,
+          ease: "power3.out",
+        }
+      );
+    }
+
+    const covGrid = document.querySelector(".coverage-grid");
+    const covItems = Array.from(document.querySelectorAll(".coverage-item"));
+    const sylFill = document.getElementById("syllabusProgressFill");
+    const sylCount = document.getElementById("syllabusCount");
+    const sylPct = document.getElementById("syllabusPct");
+    if (covGrid && covItems.length) {
+      if (sylFill) {
+        ScrollTrigger.create({
+          trigger: covGrid,
+          start: "top 66%",
+          end: "bottom 78%",
+          scrub: 0.35,
+          onUpdate: (self) => {
+            const p = Math.min(1, Math.max(0, self.progress));
+            gsap.set(sylFill, { scaleX: 0.125 + 0.875 * p });
+            const activeNum = Math.min(
+              covItems.length,
+              Math.max(1, Math.round(1 + p * (covItems.length - 1)))
+            );
+            if (sylCount) sylCount.textContent = `0${activeNum}`;
+            if (sylPct) sylPct.textContent = `${Math.max(12, Math.round(p * 100))}%`;
+          },
+        });
+      }
+      covItems.forEach((item, idx) => {
+        const bar = item.querySelector(".coverage-item__bar");
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: item,
+            start: "top 88%",
+            once: true,
+          },
+          delay: (idx % 2) * 0.08,
+        });
+        tl.fromTo(
+          item,
+          { y: 22, opacity: 0.25 },
+          { y: 0, opacity: 1, duration: 0.65, ease: "power3.out" }
+        );
+        if (bar) {
+          tl.fromTo(
+            bar,
+            { scaleX: 0 },
+            {
+              scaleX: 1,
+              duration: 0.85,
+              ease: "power2.out",
+              onStart: () => item.classList.add("is-progressed"),
+            },
+            0.12
+          );
+        }
+      });
+    }
+
+    // Smooth entrance for alternating tilted Course cards
+    document.querySelectorAll(".course-row").forEach((row, i) => {
+      gsap.from(row, {
+        y: 44,
+        opacity: 0,
+        duration: 0.95,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: row,
+          start: "top 85%",
+          once: true,
+        },
+      });
+    });
+
+    // Standard silky reveal for remaining section blocks
+    document.querySelectorAll(".reveal").forEach((el) => {
+      if (el.closest("#about")) {
+        el.style.opacity = "1";
+        el.style.transform = "none";
+        return;
+      }
+      gsap.to(el, {
+        y: 0,
+        opacity: 1,
+        duration: 0.65,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 90%",
+          once: true,
+        },
+      });
+    });
+  };
+  initGSAP();
+  playAutoIntro();
+
+  /* Mobile Drawer */
+  const menuBtn = document.getElementById("menuBtn");
+  const menuBtnLabel = document.getElementById("menuBtnLabel");
+  const mobileMenu = document.getElementById("mobileMenu");
+  const syncMenuLabel = () => {
+    if (!menuBtn || !menuBtnLabel) return;
+    const isOpen = menuBtn.getAttribute("aria-expanded") === "true";
+    const dict = I18N[document.documentElement.lang === "ta" ? "ta" : "en"];
+    menuBtnLabel.textContent = isOpen ? dict.nav_close : dict.nav_menu;
+  };
+  const toggleMenu = (open) => {
+    if (!menuBtn || !mobileMenu) return;
+    menuBtn.setAttribute("aria-expanded", String(open));
+    mobileMenu.classList.toggle("is-open", open);
+    mobileMenu.setAttribute("aria-hidden", String(!open));
+    document.body.style.overflow = open ? "hidden" : "";
+    syncMenuLabel();
+  };
+  slideSyncCallbacks.push(syncMenuLabel);
+  menuBtn?.addEventListener("click", () => {
+    toggleMenu(menuBtn.getAttribute("aria-expanded") !== "true");
+  });
+  mobileMenu?.querySelectorAll("a").forEach((a) => {
+    a.addEventListener("click", () => toggleMenu(false));
+  });
+
+  /* Stat Counters */
+  const counters = document.querySelectorAll("[data-count]");
+  const animateCounter = (el) => {
+    const target = Number(el.dataset.count);
+    const suffix = el.dataset.suffix || "";
+    const isYear = target >= 1900;
+    if (prefersReduced || isYear) {
+      el.textContent = `${
+        isYear ? target : target.toLocaleString("en-IN")
+      }${suffix}`;
+      return;
+    }
+    const dur = 1100;
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = `${Math.round(eased * target).toLocaleString(
+        "en-IN"
+      )}${suffix}`;
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  if ("IntersectionObserver" in window) {
+    const cObs = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.4 }
+    );
+    counters.forEach((c) => cObs.observe(c));
+  } else {
+    counters.forEach(animateCounter);
+  }
+
+  /* Shared Editorial Slider Helper (Home Hero + About Hero Slideshows) */
+  syncSlideLabel = () => slideSyncCallbacks.forEach((fn) => fn());
+
+  const initEditorialSlider = ({
+    sliderId,
+    imgId,
+    prevId,
+    nextId,
+    countId,
+    labelId,
+    dotSelector,
+    slides,
+    autoMs = 0,
+  }) => {
+    const sliderEl = document.getElementById(sliderId);
+    const imgEl = document.getElementById(imgId);
+    if (!sliderEl || !imgEl || !slides.length) return;
+
+    const prevBtn = document.getElementById(prevId);
+    const nextBtn = document.getElementById(nextId);
+    const countEl = document.getElementById(countId);
+    const labelEl = labelId ? document.getElementById(labelId) : null;
+    const dots = dotSelector
+      ? Array.from(sliderEl.querySelectorAll(dotSelector))
+      : [];
+
+    let slideIdx = 0;
+    let sliding = false;
+    let autoTimer = null;
+
+    const syncUI = () => {
+      const item = slides[slideIdx];
+      if (!item) return;
+      const isTa = document.documentElement.lang === "ta";
+      imgEl.alt = isTa && item.alt_ta ? item.alt_ta : item.alt;
+      if (countEl) {
+        countEl.textContent = `0${slideIdx + 1} / 0${slides.length}`;
+      }
+      if (labelEl) {
+        labelEl.textContent = isTa ? item.label_ta : item.label_en;
+      }
+      dots.forEach((dot, i) => {
+        const active = i === slideIdx;
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-selected", String(active));
+      });
+    };
+
+    slideSyncCallbacks.push(syncUI);
+    syncUI();
+
+    slides.slice(1).forEach((s) => {
+      const im = new Image();
+      im.src = s.src;
+    });
+
+    const goSlide = (target, isAbsolute = false) => {
+      if (sliding) return;
+      const nextIdx = isAbsolute
+        ? ((target % slides.length) + slides.length) % slides.length
+        : (slideIdx + target + slides.length) % slides.length;
+      if (nextIdx === slideIdx) return;
+
+      const dir = isAbsolute ? (nextIdx > slideIdx ? 1 : -1) : target;
+      sliding = true;
+      slideIdx = nextIdx;
+      const next = slides[slideIdx];
+
+      const swap = () => {
+        imgEl.src = next.src;
+        syncUI();
+        if (window.gsap && !prefersReduced) {
+          gsap.fromTo(
+            imgEl,
+            { x: dir * 36, opacity: 0, scale: 0.96 },
+            {
+              x: 0,
+              opacity: 1,
+              scale: 1,
+              duration: 0.45,
+              ease: "power3.out",
+              onComplete: () => {
+                sliding = false;
+              },
+            }
+          );
+        } else {
+          sliding = false;
+        }
+      };
+
+      if (window.gsap && !prefersReduced) {
+        gsap.to(imgEl, {
+          x: dir * -30,
+          opacity: 0,
+          scale: 0.97,
+          duration: 0.24,
+          ease: "power2.in",
+          onComplete: swap,
+        });
+      } else {
+        swap();
+      }
+    };
+
+    const stopAuto = () => {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    };
+    const startAuto = () => {
+      stopAuto();
+      if (autoMs > 0 && !prefersReduced) {
+        autoTimer = setInterval(() => {
+          if (!document.hidden) goSlide(1);
+        }, autoMs);
+      }
+    };
+
+    prevBtn?.addEventListener("click", () => {
+      goSlide(-1);
+      startAuto();
+    });
+    nextBtn?.addEventListener("click", () => {
+      goSlide(1);
+      startAuto();
+    });
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const idx = Number(dot.dataset.slideTo ?? dot.dataset.aboutSlide);
+        if (!Number.isNaN(idx)) {
+          goSlide(idx, true);
+          startAuto();
+        }
+      });
+    });
+
+    sliderEl.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") {
+        goSlide(-1);
+        startAuto();
+      } else if (e.key === "ArrowRight") {
+        goSlide(1);
+        startAuto();
+      }
+    });
+
+    let touchStartX = null;
+    sliderEl.addEventListener(
+      "touchstart",
+      (e) => {
+        touchStartX = e.touches[0].clientX;
+      },
+      { passive: true }
+    );
+    sliderEl.addEventListener(
+      "touchend",
+      (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 42) {
+          goSlide(dx < 0 ? 1 : -1);
+          startAuto();
+        }
+      },
+      { passive: true }
+    );
+
+    if (autoMs > 0) {
+      sliderEl.addEventListener("mouseenter", stopAuto);
+      sliderEl.addEventListener("mouseleave", startAuto);
+      sliderEl.addEventListener("focusin", stopAuto);
+      sliderEl.addEventListener("focusout", startAuto);
+      startAuto();
+    }
+  };
+
+  /* Homepage Center Gold Jewelry Slider */
+  initEditorialSlider({
+    sliderId: "heroSlider",
+    imgId: "heroHaramImg",
+    prevId: "heroPrev",
+    nextId: "heroNext",
+    countId: "heroSlideCount",
+    labelId: "heroSlideLabel",
+    slides: [
+      {
+        src: "images/jewelry-temple-haram.webp",
+        alt: "Antique temple gold necklace set studied in appraisal training",
+        alt_ta: "பயிற்சியில் ஆய்வு செய்யப்படும் பாரம்பரிய கோவில் ஹாரம் செட்",
+        label_en: "Temple Haram Set",
+        label_ta: "கோவில் ஹாரம் செட்",
+      },
+      {
+        src: "images/jewelry-kundan-set.webp",
+        alt: "Antique Kundan and Polki gold necklace set",
+        alt_ta: "குந்தன் மற்றும் போல்கி தங்க நெக்லஸ் செட்",
+        label_en: "Kundan Necklace Set",
+        label_ta: "குந்தன் நெக்லஸ் செட்",
+      },
+      {
+        src: "images/jewelry-plain-bangles.webp",
+        alt: "Stack of plain polished gold bangles",
+        alt_ta: "தங்க வளையல்கள் தொகுப்பு",
+        label_en: "Plain Gold Bangles",
+        label_ta: "தங்க வளையல்கள்",
+      },
+      {
+        src: "images/jewelry-assorted-kadas.webp",
+        alt: "Assorted engraved gold kadas and stone bangles",
+        alt_ta: "பல்வேறு வடிவ தங்க கடா வளையல்கள்",
+        label_en: "Assorted Gold Kadas",
+        label_ta: "தங்க கடா வகைகள்",
+      },
+      {
+        src: "images/jewelry-gold-chains.webp",
+        alt: "Thin cable chain and heavy curb-link gold chain",
+        alt_ta: "மற்றும் கனமான தங்கச் சங்கிலிகள்",
+        label_en: "Gold Chains & Links",
+        label_ta: "தங்கச் சங்கிலிகள்",
+      },
+    ],
+  });
+
+  /* About Page First-Section Training Slideshow (White Round Buttons + Dots) */
+  initEditorialSlider({
+    sliderId: "aboutHeroSlider",
+    imgId: "aboutHeroImg",
+    prevId: "aboutSlidePrev",
+    nextId: "aboutSlideNext",
+    countId: "aboutSlideCount",
+    dotSelector: ".about-slide-dot",
+    autoMs: 5200,
+    slides: [
+      {
+        src: "images/training-practical.webp",
+        alt: "Hands-on gold appraisal classroom training led by A. John Antony Ramesh",
+        alt_ta: "அ. ஜான் அந்தோணி ரமேஷ் நடத்தும் நேரடி தங்க மதிப்பீட்டு பயிற்சி",
+      },
+      {
+        src: "images/batch-group-1.webp",
+        alt: "Certified graduates and trainer A. John Antony Ramesh at Chennai workshop",
+        alt_ta: "பயிற்சி நிறைவு பெற்ற மாணவர்கள் மற்றும் பயிற்சியாளர் அ. ஜான் அந்தோணி ரமேஷ்",
+      },
+      {
+        src: "images/training-theory-1.webp",
+        alt: "Classroom session covering banking loan valuation and karat calculation",
+        alt_ta: "வங்கி நகைக் கடன் மதிப்பீடு மற்றும் கேரட் கணக்கீட்டு வகுப்பு",
+      },
+      {
+        src: "images/batch-group-2.webp",
+        alt: "Practical training batch completed 3-day gold appraisal course in Chennai",
+        alt_ta: "சென்னையில் 3 நாள் தங்க மதிப்பீட்டுப் பயிற்சி முடித்த குழு",
+      },
+      {
+        src: "images/training-theory-2.webp",
+        alt: "Students practicing purity analysis and hallmarked ornament checks",
+        alt_ta: "தூய்மை சோதனை மற்றும் நகை ஆய்வு பயிற்சி பெறும் மாணவர்கள்",
+      },
+    ],
+  });
+
+  /* Course Page First-Section Luxury Slideshow */
+  initEditorialSlider({
+    sliderId: "courseHeroSlider",
+    imgId: "courseHeroImg",
+    prevId: "courseSlidePrev",
+    nextId: "courseSlideNext",
+    countId: "courseSlideCount",
+    labelId: "courseSlideLabel",
+    dotSelector: ".about-slide-dot",
+    autoMs: 5200,
+    slides: [
+      {
+        src: "images/hero-detail-bangles.webp",
+        alt: "Antique gold ornaments analyzed for purity and stone deductions",
+        alt_ta: "தூய்மை மற்றும் கல் கழிவு கணக்கீட்டிற்காக ஆய்வு செய்யப்படும் தங்க வளையல்கள்",
+        label_en: "Gold Ornament Study",
+        label_ta: "தங்க நகை ஆய்வு",
+      },
+      {
+        src: "images/training-practical.webp",
+        alt: "Hands-on touchstone rubbing and acid reaction training session",
+        alt_ta: "நேரடி உரசுக்கல் மற்றும் அமில சோதனைப் பயிற்சி",
+        label_en: "Touchstone & Acid Bench",
+        label_ta: "உரசுக்கல் & அமில சோதனை",
+      },
+      {
+        src: "images/course-kadas.webp",
+        alt: "Crafted gold kadas inspected for hallmarking and base metal risks",
+        alt_ta: "ஹால்மார்க் மற்றும் உலோகக் கலவை ஆய்வுக்கான தங்க கடாக்கள்",
+        label_en: "Hallmark & Alloy Checks",
+        label_ta: "ஹால்மார்க் & உலோக ஆய்வு",
+      },
+      {
+        src: "images/training-theory-1.webp",
+        alt: "Bank loan valuation math and wastage deduction lecture in classroom",
+        alt_ta: "வங்கி நகைக் கடன் மற்றும் சேதாரக் கணக்கீட்டு வகுப்பு",
+        label_en: "Bank Loan Valuation Math",
+        label_ta: "வங்கி கடன் மதிப்பீடு",
+      },
+      {
+        src: "images/batch-group-1.webp",
+        alt: "Certified graduates of 3-day gold appraisal workshop in Chennai",
+        alt_ta: "சென்னையில் 3 நாள் பயிற்சி நிறைவு செய்த சான்றிதழ் பெற்ற மாணவர்கள்",
+        label_en: "Certified Workshop Batch",
+        label_ta: "பயிற்சி பெற்ற மாணவர்கள்",
+      },
+    ],
+  });
+
+  /* Course Page Closing Batch & Classroom Slideshow */
+  initEditorialSlider({
+    sliderId: "courseBatchSlider",
+    imgId: "batchHeroImg",
+    prevId: "batchSlidePrev",
+    nextId: "batchSlideNext",
+    countId: "batchSlideCount",
+    labelId: "batchSlideLabel",
+    dotSelector: ".about-slide-dot",
+    autoMs: 5600,
+    slides: [
+      {
+        src: "images/batch-group-1.webp",
+        alt: "24 KT certified gold appraiser batch graduates with founder A. John Antony Ramesh",
+        alt_ta: "நிறுவனர் அ. ஜான் அந்தோணி ரமேஷ் உடன் சான்றிதழ் பெற்ற மாணவர் குழு",
+        label_en: "Certified Graduates",
+        label_ta: "பயிற்சி முடித்த குழு",
+      },
+      {
+        src: "images/training-theory-4.webp",
+        alt: "Whiteboard banking LTV math and appraisal class session",
+        alt_ta: "வங்கி கடன் மதிப்பீடு மற்றும் தூய்மை கணக்கீட்டு வகுப்பு",
+        label_en: "Classroom Theory",
+        label_ta: "வகுப்பறை பயிற்சி",
+      },
+      {
+        src: "images/batch-group-2.webp",
+        alt: "Students completing the 3-day gold jewelry appraisal training workshop",
+        alt_ta: "3 நாள் தங்க நகை மதிப்பீட்டுப் பயிற்சி முடித்த மாணவர்கள்",
+        label_en: "Workshop Batch",
+        label_ta: "பயிற்சித் தொகுதி",
+      },
+      {
+        src: "images/training-practical.webp",
+        alt: "Live touchstone rubbing and acid purity verification bench",
+        alt_ta: "நேரடி உரசுக்கல் மற்றும் அமில சோதனைப் பயிற்சி",
+        label_en: "Live Touchstone Bench",
+        label_ta: "நேரடி சோதனை மேசை",
+      },
+      {
+        src: "images/about-bangles-tall.webp",
+        alt: "Antique gold bangle specimen inspected during practical valuation",
+        alt_ta: "நடைமுறை மதிப்பீட்டில் ஆய்வு செய்யப்படும் பாரம்பரிய தங்க வளையல்கள்",
+        label_en: "Specimen Analysis",
+        label_ta: "நகை மாதிரி ஆய்வு",
+      },
+    ],
+  });
+
+  /* Native Lightbox */
+  const tiles = Array.from(document.querySelectorAll(".gallery-tile"));
+  const lightbox = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lightboxImg");
+  const lbCap = document.getElementById("lightboxCap");
+  let lbIndex = 0;
+  const showLightbox = (idx) => {
+    if (!lightbox || !lbImg || !tiles.length) return;
+    lbIndex = (idx + tiles.length) % tiles.length;
+    const tile = tiles[lbIndex];
+    const img = tile.querySelector("img");
+    const cap = tile.querySelector("[data-cap]")?.textContent || img?.alt || "";
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    if (lbCap) lbCap.textContent = cap;
+    if (!lightbox.open) lightbox.showModal();
+  };
+  tiles.forEach((tile, i) =>
+    tile.addEventListener("click", () => showLightbox(i))
+  );
+  document
+    .getElementById("lbPrev")
+    ?.addEventListener("click", () => showLightbox(lbIndex - 1));
+  document
+    .getElementById("lbNext")
+    ?.addEventListener("click", () => showLightbox(lbIndex + 1));
+  document
+    .getElementById("lbClose")
+    ?.addEventListener("click", () => lightbox?.close());
+  lightbox?.addEventListener("click", (e) => {
+    if (e.target === lightbox) lightbox.close();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox?.open) return;
+    if (e.key === "ArrowRight") showLightbox(lbIndex + 1);
+    if (e.key === "ArrowLeft") showLightbox(lbIndex - 1);
+  });
+
+  /* WhatsApp Enquiry Form & Map Switcher (contact.html) */
+  const form = document.getElementById("enquiryForm");
+  const statusEl = document.getElementById("formStatus");
+  const setError = (id, msg) => {
+    const field = document.getElementById(id)?.closest(".field");
+    if (!field) return;
+    field.classList.toggle("has-error", Boolean(msg));
+    const err = field.querySelector(".field__error");
+    if (err) err.textContent = msg;
+  };
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const isTa = document.documentElement.lang === "ta";
+    const name = document.getElementById("fName").value.trim();
+    const phone = document.getElementById("fPhone").value.replace(/[^\d+]/g, "");
+    const age = document.getElementById("fAge").value.trim();
+    const qual = document.getElementById("fQual").value;
+    const msg = document.getElementById("fMsg").value.trim();
+
+    let ok = true;
+    setError("fName", "");
+    setError("fPhone", "");
+    setError("fAge", "");
+    setError("fQual", "");
+
+    if (name.length < 2) {
+      setError("fName", isTa ? "பெயரை உள்ளிடவும்." : "Please enter your full name.");
+      ok = false;
+    }
+    if (phone.replace(/\D/g, "").length < 10) {
+      setError(
+        "fPhone",
+        isTa ? "சரியான 10 இலக்க எண்ணை உள்ளிடவும்." : "Enter a valid 10-digit phone number."
+      );
+      ok = false;
+    }
+    const ageNum = Number(age);
+    if (!age || isNaN(ageNum) || ageNum < 18 || ageNum > 85) {
+      setError(
+        "fAge",
+        isTa ? "வயது 18 அல்லது அதற்கு மேல் இருக்க வேண்டும்." : "Eligibility requires age 18 or above."
+      );
+      ok = false;
+    }
+    if (!qual) {
+      setError(
+        "fQual",
+        isTa ? "கல்வித் தகுதியைத் தேர்ந்தெடுக்கவும்." : "Please select your qualification."
+      );
+      ok = false;
+    }
+    if (!ok) return;
+
+    const lines = [
+      "Hello 24 KT Gold Appraisal Training Institute,",
+      "I would like to enquire about the upcoming 3-Day Gold Jewelry Appraisal Workshop (Jan 07–09, 2027, Villivakkam, Chennai).",
+      "",
+      `Name: ${name}`,
+      `Phone: ${phone}`,
+      `Age: ${age}`,
+      `Qualification: ${qual}`,
+    ];
+    if (msg) lines.push(`Message: ${msg}`);
+
+    const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
+      lines.join("\n")
+    )}`;
+    if (statusEl) {
+      statusEl.innerHTML = isTa
+        ? `உங்கள் விவரங்கள் தயாராக உள்ளன. WhatsApp திறக்கவில்லையா? <a href="${waUrl}" target="_blank" rel="noopener">இங்கே கிளிக் செய்து அனுப்பவும் →</a>`
+        : `Your enquiry message is ready. If WhatsApp did not open automatically, <a href="${waUrl}" target="_blank" rel="noopener">tap here to send it →</a>`;
+      statusEl.classList.add("is-visible");
+    }
+    window.open(waUrl, "_blank", "noopener,noreferrer");
+  });
+
+  const MAP_DATA = {
+    kolathur: {
+      title_en: "24 KT Institute — Kolathur Office",
+      title_ta: "24 KT நிறுவனம் — கொளத்தூர் அலுவலகம்",
+      addr_en: "17/85, Nehru Street, Venkateshwara Nagar, Kolathur, Chennai – 600099",
+      addr_ta: "17/85, நேரு தெரு, வெங்கடேஸ்வரா நகர், கொளத்தூர், சென்னை – 600099",
+      embed:
+        "https://www.openstreetmap.org/export/embed.html?bbox=80.1750%2C13.0950%2C80.2400%2C13.1400&layer=mapnik&marker=13.1180%2C80.2070",
+      gmaps:
+        "https://www.google.com/maps/search/?api=1&query=17%2F85+Nehru+Street+Venkateshwara+Nagar+Kolathur+Chennai+600099",
+    },
+    villivakkam: {
+      title_en: "3-Day Training Venue — Villivakkam",
+      title_ta: "3 நாள் பயிற்சி இடம் — வில்லிவாக்கம்",
+      addr_en: "Villivakkam, Chennai · Batch: Jan 07, 08 & 09, 2027 (10 AM – 5 PM)",
+      addr_ta: "வில்லிவாக்கம், சென்னை · ஜனவரி 07, 08 & 09, 2027 (காலை 10 – மாலை 5)",
+      embed:
+        "https://www.openstreetmap.org/export/embed.html?bbox=80.1800%2C13.0880%2C80.2350%2C13.1280&layer=mapnik&marker=13.1086%2C80.2089",
+      gmaps:
+        "https://www.google.com/maps/search/?api=1&query=Villivakkam+Chennai+Tamil+Nadu",
+    },
+  };
+  let activeMapKey = "kolathur";
+  const mapTabs = Array.from(document.querySelectorAll(".map-tab"));
+  const mapIframe = document.getElementById("mapIframe");
+  const mapTitle = document.getElementById("mapTitle");
+  const mapAddr = document.getElementById("mapAddr");
+  const mapDirBtn = document.getElementById("mapDirBtn");
+
+  const renderMapCard = (reloadIframe = false) => {
+    const info = MAP_DATA[activeMapKey];
+    if (!info) return;
+    const isTa = document.documentElement.lang === "ta";
+    if (mapTitle) mapTitle.textContent = isTa ? info.title_ta : info.title_en;
+    if (mapAddr) mapAddr.textContent = isTa ? info.addr_ta : info.addr_en;
+    if (mapDirBtn) mapDirBtn.href = info.gmaps;
+    if (reloadIframe && mapIframe) mapIframe.src = info.embed;
+    mapTabs.forEach((b) => b.classList.toggle("is-active", b.dataset.map === activeMapKey));
+  };
+  mapTabs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeMapKey = btn.dataset.map;
+      renderMapCard(true);
+    });
+  });
+
+  const prevSyncAbout = syncAboutRef;
+  syncAboutRef = () => {
+    if (prevSyncAbout) prevSyncAbout();
+    renderMapCard(false);
+  };
+  renderMapCard(false);
+})();
