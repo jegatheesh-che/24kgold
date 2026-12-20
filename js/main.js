@@ -676,6 +676,7 @@
     revealHeroCurtains();
     updateScroll();
     document.getElementById("travelCrest")?.classList.add("is-active");
+    window.dispatchEvent(new Event("crest:sync"));
     if (window.ScrollTrigger) ScrollTrigger.refresh();
   };
 
@@ -1160,8 +1161,7 @@
 
     if (travelCrest && aHero && aAbout && aCourse && aFounder) {
       const baseSize = 148;
-      const easeInOutCubic = (t) =>
-        t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const easeInOutSine = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
 
       const getAnchorPos = (el) => {
         const r = el.getBoundingClientRect();
@@ -1169,16 +1169,25 @@
           cx: r.left + r.width / 2,
           cy: r.top + r.height / 2,
           docY: r.top + window.scrollY + r.height / 2,
-          scale: Math.max(0.45, r.width / baseSize),
+          scale: Math.max(1, r.width / baseSize),
         };
       };
 
-      const syncTravelCrest = () => {
+      let curX = 0;
+      let curY = 0;
+      let curRot = 0;
+      let hasCrestInit = false;
+
+      const syncTravelCrest = (time, deltaTime) => {
         if (window.innerWidth <= 960) {
           gsap.set(travelCrest, { autoAlpha: 0 });
+          hasCrestInit = false;
           return;
         }
-        if (document.documentElement.classList.contains("intro-active")) return;
+        if (document.documentElement.classList.contains("intro-active")) {
+          hasCrestInit = false;
+          return;
+        }
 
         const sy = window.scrollY;
         const vh = window.innerHeight || 900;
@@ -1194,50 +1203,78 @@
 
         let cx = pH.cx;
         let cy = pH.cy;
-        let sc = pH.scale;
+        // Keep full crest size across every section (never shrink while moving)
+        const sc = pH.scale;
         let rot = 0;
 
         if (sy <= sHero) {
           cx = pH.cx;
           cy = pH.cy;
-          sc = pH.scale;
         } else if (sy < sAbout) {
-          const t = easeInOutCubic((sy - sHero) / (sAbout - sHero));
+          const t = easeInOutSine((sy - sHero) / (sAbout - sHero));
           cx = pH.cx + (pA.cx - pH.cx) * t;
           cy = pH.cy + (pA.cy - pH.cy) * t;
-          sc = pH.scale + (pA.scale - pH.scale) * t;
-          rot = Math.sin(t * Math.PI) * 18;
+          rot = Math.sin(t * Math.PI) * 14;
         } else if (sy < sCourse) {
-          const t = easeInOutCubic((sy - sAbout) / (sCourse - sAbout));
+          const t = easeInOutSine((sy - sAbout) / (sCourse - sAbout));
           cx = pA.cx + (pC.cx - pA.cx) * t;
           cy = pA.cy + (pC.cy - pA.cy) * t;
-          sc = pA.scale + (pC.scale - pA.scale) * t;
-          rot = Math.sin(t * Math.PI) * 24;
+          rot = Math.sin(t * Math.PI) * 18;
         } else if (sy < sFounder) {
-          const t = easeInOutCubic((sy - sCourse) / (sFounder - sCourse));
+          const t = easeInOutSine((sy - sCourse) / (sFounder - sCourse));
           cx = pC.cx + (pF.cx - pC.cx) * t;
           cy = pC.cy + (pF.cy - pC.cy) * t;
-          sc = pC.scale + (pF.scale - pC.scale) * t;
-          rot = Math.sin(t * Math.PI) * 16;
+          rot = Math.sin(t * Math.PI) * 12;
         } else {
-          // Locked inside Founder section: scrolls cleanly off-screen with Founder
+          // Locked inside Founder section: glides smoothly to Founder anchor
           cx = pF.cx;
           cy = pF.cy;
-          sc = pF.scale;
           rot = 0;
+        }
+
+        const targetX = cx - baseSize / 2;
+        const targetY = cy - baseSize / 2;
+
+        if (!hasCrestInit || typeof deltaTime !== "number") {
+          curX = targetX;
+          curY = targetY;
+          curRot = rot;
+          hasCrestInit = true;
+        } else {
+          const dt = Math.min(Math.max(deltaTime, 4) / 1000, 0.05);
+          const smooth = 1 - Math.exp(-9.5 * dt);
+          curX += (targetX - curX) * smooth;
+          curY += (targetY - curY) * smooth;
+          curRot += (rot - curRot) * smooth;
         }
 
         gsap.set(travelCrest, {
           autoAlpha: 1,
-          x: cx - baseSize / 2,
-          y: cy - baseSize / 2,
+          x: curX,
+          y: curY,
           scale: sc,
-          rotation: rot,
+          rotation: curRot,
+          force3D: true,
         });
       };
 
       gsap.ticker.add(syncTravelCrest);
-      window.addEventListener("resize", syncTravelCrest, { passive: true });
+      window.addEventListener(
+        "crest:sync",
+        () => {
+          hasCrestInit = false;
+          syncTravelCrest();
+        },
+        { passive: true }
+      );
+      window.addEventListener(
+        "resize",
+        () => {
+          hasCrestInit = false;
+          syncTravelCrest();
+        },
+        { passive: true }
+      );
       syncTravelCrest();
     }
 
