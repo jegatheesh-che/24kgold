@@ -9,6 +9,10 @@ class CustomHandler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=ROOT, **kwargs)
 
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
+        super().end_headers()
+
     def send_error(self, code, message=None, explain=None):
         if code == 404:
             page = os.path.join(ROOT, "404.html")

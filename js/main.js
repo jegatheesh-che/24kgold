@@ -30,6 +30,7 @@
 
       hero_title_a: "VALUE",
       hero_title_b: "OF GOLD",
+      hero_crest_note: "Click to view crest",
       hero_kicker: "GOLD APPRAISAL & TRAINING",
       hero_desc:
         "Hands-on 3-day gold purity & valuation training built on 23+ years of real banking and appraisal experience.",
@@ -132,6 +133,9 @@
       gal_3: "VVS 10th Batch — LTV & loan valuation class",
       gal_4: "Batch graduates with course booklets",
       gal_5: "Completed training batch with faculty",
+      gal_edii_1: "EDII-TN Gold Appraiser Cohort (editn.in)",
+      gal_edii_2: "EDII-TN Workshop Batch — Chennai (editn.in)",
+      edii_link: "EDII-TN Trainer · editn.in ↗",
 
       enq_eyebrow: "Admissions Open",
       enq_title: "Begin Your <em>Appraisal</em> Career.",
@@ -239,8 +243,6 @@
       ct_email_sub: "Official Institute Desk",
       ct_venue_val: "Villivakkam, Chennai",
       ct_venue_sub: "3-Day Training Venue · 10 AM – 5 PM",
-      ct_office_val: "17/85, Nehru Street, Venkateshwara Nagar",
-      ct_office_sub: "Kolathur, Chennai – 600099 (Office)",
       ct_docs_val: "Eligibility: Age 18+ · 10th Pass & Above",
       ct_docs_sub: "Bring Aadhaar, 10th+ Certificate & 2 Photos",
       ct_form_k: "DIRECT ADMISSIONS",
@@ -283,6 +285,7 @@
 
       hero_title_a: "தங்கத்தின்",
       hero_title_b: "உண்மை மதிப்பு",
+      hero_crest_note: "சின்னத்தைக் காண்க",
       hero_kicker: "நகை மதிப்பீடு பயிற்சி",
       hero_desc:
         "23 ஆண்டுகளுக்கும் மேலான வங்கி மற்றும் மதிப்பீட்டு அனுபவத்துடன் 3 நாள் நேரடி பயிற்சி வகுப்பு.",
@@ -385,6 +388,9 @@
       gal_3: "VVS 10th Batch — LTV & கடன் மதிப்பீட்டு வகுப்பு",
       gal_4: "பயிற்சி கையேடுகளுடன் மாணவர்கள்",
       gal_5: "பயிற்சி நிறைவு குழுப் புகைப்படம்",
+      gal_edii_1: "EDII-TN தங்க மதிப்பீட்டாளர் பயிற்சி குழு (editn.in)",
+      gal_edii_2: "EDII-TN பயிற்சித் தொகுதி — சென்னை (editn.in)",
+      edii_link: "EDII-TN பயிற்சியாளர் · editn.in ↗",
 
       enq_eyebrow: "முன்பதிவு தொடக்கம்",
       enq_title: "உங்கள் <em>மதிப்பீட்டுப்</em> பயணத்தைத் தொடங்குங்கள்.",
@@ -492,8 +498,6 @@
       ct_email_sub: "அதிகாரப்பூர்வ மின்னஞ்சல்",
       ct_venue_val: "வில்லிவாக்கம், சென்னை",
       ct_venue_sub: "3 நாள் பயிற்சி இடம் · காலை 10 – மாலை 5",
-      ct_office_val: "17/85, நேரு தெரு, வெங்கடேஸ்வரா நகர்",
-      ct_office_sub: "கொளத்தூர், சென்னை – 600099 (அலுவலகம்)",
       ct_docs_val: "தகுதி: வயது 18+ · 10-ஆம் வகுப்பு & மேல்",
       ct_docs_sub: "ஆதார் நகல், கல்விச் சான்று & 2 புகைப்படங்கள்",
       ct_form_k: "நேரடி முன்பதிவு",
@@ -671,10 +675,12 @@
     if (introOverlay) introOverlay.classList.add("is-done");
     revealHeroCurtains();
     updateScroll();
+    document.getElementById("travelCrest")?.classList.add("is-active");
     if (window.ScrollTrigger) ScrollTrigger.refresh();
   };
 
   const playAutoIntro = () => {
+    document.getElementById("travelCrest")?.classList.remove("is-active");
     if (!introOverlay || prefersReduced) {
       unlockScrollAndShowHero();
       return;
@@ -692,6 +698,22 @@
       if (c && window.gsap) gsap.set(c, { scaleY: 1, autoAlpha: 1 });
     });
 
+    // Smooth 00% -> 100% progress counter while visitor reads Thirukkural 267
+    const kuralProg = document.getElementById("kuralProgress");
+    const holdMs = 3600;
+    if (kuralProg) {
+      kuralProg.textContent = "00%";
+      const startAt = performance.now();
+      const tickProg = (now) => {
+        const raw = Math.min(1, Math.max(0, (now - startAt) / (holdMs - 180)));
+        const eased = 1 - Math.pow(1 - raw, 2.2);
+        const pct = Math.min(100, Math.max(0, Math.round(eased * 100)));
+        kuralProg.textContent = `${String(pct).padStart(2, "0")}%`;
+        if (raw < 1) requestAnimationFrame(tickProg);
+      };
+      requestAnimationFrame(tickProg);
+    }
+
     if (window.gsap) {
       gsap.set(introOverlay, { yPercent: 0, autoAlpha: 1 });
       if (kuralWrap) gsap.set(kuralWrap, { y: 0, scale: 1, autoAlpha: 1 });
@@ -700,10 +722,10 @@
       if (heroCenter) gsap.set(heroCenter, { y: 78 });
       if (heroRight) gsap.set(heroRight, { y: 112 });
 
-      // Zero wait — the exact moment the Thirukkural finishes rising (1.68s),
-      // smoothly lift into the full Hero with layered column parallax!
+      // Give visitors comfortable time to read Thirukkural 267,
+      // then smoothly lift into the full Hero with layered column parallax
       const tl = gsap.timeline({
-        delay: 1.68,
+        delay: holdMs / 1000,
         onComplete: () => {
           gsap.set([heroStage, heroLeft, heroCenter, heroRight], {
             clearProps: "transform",
@@ -766,7 +788,7 @@
           "transform 1.4s cubic-bezier(0.76,0,0.24,1)";
         introOverlay.style.transform = "translateY(-100%)";
         setTimeout(unlockScrollAndShowHero, 1420);
-      }, 1680);
+      }, 3600);
     }
   };
 
@@ -1127,6 +1149,96 @@
           scrub: 0.6,
         },
       });
+    }
+
+    // GSAP Scroll-Traveling Crest Choreography (Hero -> About -> Course -> Founder)
+    const travelCrest = document.getElementById("travelCrest");
+    const aHero = document.getElementById("crestAnchorHero");
+    const aAbout = document.getElementById("crestAnchorAbout");
+    const aCourse = document.getElementById("crestAnchorCourse");
+    const aFounder = document.getElementById("crestAnchorFounder");
+
+    if (travelCrest && aHero && aAbout && aCourse && aFounder) {
+      const baseSize = 148;
+      const easeInOutCubic = (t) =>
+        t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+      const getAnchorPos = (el) => {
+        const r = el.getBoundingClientRect();
+        return {
+          cx: r.left + r.width / 2,
+          cy: r.top + r.height / 2,
+          docY: r.top + window.scrollY + r.height / 2,
+          scale: Math.max(0.45, r.width / baseSize),
+        };
+      };
+
+      const syncTravelCrest = () => {
+        if (window.innerWidth <= 960) {
+          gsap.set(travelCrest, { autoAlpha: 0 });
+          return;
+        }
+        if (document.documentElement.classList.contains("intro-active")) return;
+
+        const sy = window.scrollY;
+        const vh = window.innerHeight || 900;
+        const pH = getAnchorPos(aHero);
+        const pA = getAnchorPos(aAbout);
+        const pC = getAnchorPos(aCourse);
+        const pF = getAnchorPos(aFounder);
+
+        const sHero = 0;
+        const sAbout = Math.max(sHero + 120, pA.docY - vh * 0.56);
+        const sCourse = Math.max(sAbout + 120, pC.docY - vh * 0.5);
+        const sFounder = Math.max(sCourse + 120, pF.docY - vh * 0.68);
+
+        let cx = pH.cx;
+        let cy = pH.cy;
+        let sc = pH.scale;
+        let rot = 0;
+
+        if (sy <= sHero) {
+          cx = pH.cx;
+          cy = pH.cy;
+          sc = pH.scale;
+        } else if (sy < sAbout) {
+          const t = easeInOutCubic((sy - sHero) / (sAbout - sHero));
+          cx = pH.cx + (pA.cx - pH.cx) * t;
+          cy = pH.cy + (pA.cy - pH.cy) * t;
+          sc = pH.scale + (pA.scale - pH.scale) * t;
+          rot = Math.sin(t * Math.PI) * 18;
+        } else if (sy < sCourse) {
+          const t = easeInOutCubic((sy - sAbout) / (sCourse - sAbout));
+          cx = pA.cx + (pC.cx - pA.cx) * t;
+          cy = pA.cy + (pC.cy - pA.cy) * t;
+          sc = pA.scale + (pC.scale - pA.scale) * t;
+          rot = Math.sin(t * Math.PI) * 24;
+        } else if (sy < sFounder) {
+          const t = easeInOutCubic((sy - sCourse) / (sFounder - sCourse));
+          cx = pC.cx + (pF.cx - pC.cx) * t;
+          cy = pC.cy + (pF.cy - pC.cy) * t;
+          sc = pC.scale + (pF.scale - pC.scale) * t;
+          rot = Math.sin(t * Math.PI) * 16;
+        } else {
+          // Locked inside Founder section: scrolls cleanly off-screen with Founder
+          cx = pF.cx;
+          cy = pF.cy;
+          sc = pF.scale;
+          rot = 0;
+        }
+
+        gsap.set(travelCrest, {
+          autoAlpha: 1,
+          x: cx - baseSize / 2,
+          y: cy - baseSize / 2,
+          scale: sc,
+          rotation: rot,
+        });
+      };
+
+      gsap.ticker.add(syncTravelCrest);
+      window.addEventListener("resize", syncTravelCrest, { passive: true });
+      syncTravelCrest();
     }
 
     // Founder Editorial Section ("THE FOUNDER")
@@ -1675,14 +1787,14 @@
         alt_ta: "வங்கி நகைக் கடன் மதிப்பீடு மற்றும் கேரட் கணக்கீட்டு வகுப்பு",
       },
       {
-        src: "images/batch-group-2.webp",
-        alt: "Practical training batch completed 3-day gold appraisal course in Chennai",
-        alt_ta: "சென்னையில் 3 நாள் தங்க மதிப்பீட்டுப் பயிற்சி முடித்த குழு",
+        src: "images/edii-training-1.webp",
+        alt: "EDII-TN Gold Appraiser Training cohort with A. John Antony Ramesh",
+        alt_ta: "EDII-TN தங்க மதிப்பீட்டாளர் பயிற்சி குழுவினர்",
       },
       {
-        src: "images/training-theory-2.webp",
-        alt: "Students practicing purity analysis and hallmarked ornament checks",
-        alt_ta: "தூய்மை சோதனை மற்றும் நகை ஆய்வு பயிற்சி பெறும் மாணவர்கள்",
+        src: "images/edii-training-2.webp",
+        alt: "EDII-TN Entrepreneurship Development and Innovation Institute training batch",
+        alt_ta: "EDII-TN தொழில்முனைவோர் மேம்பாடு & புத்தாக்க நிறுவன பயிற்சி குழு",
       },
     ],
   });
@@ -1776,41 +1888,77 @@
         label_ta: "நேரடி சோதனை மேசை",
       },
       {
-        src: "images/about-bangles-tall.webp",
-        alt: "Antique gold bangle specimen inspected during practical valuation",
-        alt_ta: "நடைமுறை மதிப்பீட்டில் ஆய்வு செய்யப்படும் பாரம்பரிய தங்க வளையல்கள்",
-        label_en: "Specimen Analysis",
-        label_ta: "நகை மாதிரி ஆய்வு",
+        src: "images/edii-training-1.webp",
+        alt: "EDII-TN Gold Appraiser Training cohort in Chennai",
+        alt_ta: "சென்னையில் EDII-TN தங்க மதிப்பீட்டாளர் பயிற்சி குழு",
+        label_en: "EDII-TN Training Cohort",
+        label_ta: "EDII-TN பயிற்சி குழு",
       },
     ],
   });
 
-  /* Native Lightbox */
+  /* Native Lightbox (Gallery Photos + Click-to-View Crest Logo on All Pages) */
   const tiles = Array.from(document.querySelectorAll(".gallery-tile"));
-  const lightbox = document.getElementById("lightbox");
+  let lightbox = document.getElementById("lightbox");
+  if (!lightbox) {
+    lightbox = document.createElement("dialog");
+    lightbox.className = "lightbox";
+    lightbox.id = "lightbox";
+    lightbox.setAttribute("aria-label", "Image preview");
+    lightbox.innerHTML =
+      '<img class="lightbox__img" id="lightboxImg" src="" alt="" />' +
+      '<div class="lightbox__bar">' +
+      '<span class="lightbox__cap" id="lightboxCap"></span>' +
+      '<div class="lightbox__controls">' +
+      '<button class="lightbox__btn" id="lbClose" type="button" aria-label="Close preview">Close</button>' +
+      "</div></div>";
+    document.body.appendChild(lightbox);
+  }
   const lbImg = document.getElementById("lightboxImg");
   const lbCap = document.getElementById("lightboxCap");
+  const lbPrev = document.getElementById("lbPrev");
+  const lbNext = document.getElementById("lbNext");
   let lbIndex = 0;
+
   const showLightbox = (idx) => {
     if (!lightbox || !lbImg || !tiles.length) return;
     lbIndex = (idx + tiles.length) % tiles.length;
     const tile = tiles[lbIndex];
     const img = tile.querySelector("img");
     const cap = tile.querySelector("[data-cap]")?.textContent || img?.alt || "";
+    lbImg.classList.remove("lightbox__img--crest");
     lbImg.src = img.src;
     lbImg.alt = img.alt;
     if (lbCap) lbCap.textContent = cap;
+    if (lbPrev) lbPrev.style.display = "";
+    if (lbNext) lbNext.style.display = "";
     if (!lightbox.open) lightbox.showModal();
   };
+
+  const showLogoLightbox = () => {
+    if (!lightbox || !lbImg) return;
+    const isTa = document.documentElement.lang === "ta";
+    lbImg.classList.add("lightbox__img--crest");
+    lbImg.src = "images/crest.webp";
+    lbImg.alt = "24 KT Gold Appraisal Training Institute Official Crest (ESTD 2009)";
+    if (lbCap) {
+      lbCap.textContent = isTa
+        ? "24 KT தங்க நகை மதிப்பீடு பயிற்சி நிறுவனம் · சின்னம் (ESTD 2009)"
+        : "24 KT Gold Appraisal Training Institute · Official Crest (ESTD 2009)";
+    }
+    if (lbPrev) lbPrev.style.display = "none";
+    if (lbNext) lbNext.style.display = "none";
+    if (!lightbox.open) lightbox.showModal();
+  };
+
   tiles.forEach((tile, i) =>
     tile.addEventListener("click", () => showLightbox(i))
   );
-  document
-    .getElementById("lbPrev")
-    ?.addEventListener("click", () => showLightbox(lbIndex - 1));
-  document
-    .getElementById("lbNext")
-    ?.addEventListener("click", () => showLightbox(lbIndex + 1));
+  document.querySelectorAll("[data-view-logo]").forEach((btn) => {
+    btn.addEventListener("click", showLogoLightbox);
+  });
+  lbPrev?.addEventListener("click", () => showLightbox(lbIndex - 1));
+  lbNext?.addEventListener("click", () => showLightbox(lbIndex + 1));
   document
     .getElementById("lbClose")
     ?.addEventListener("click", () => lightbox?.close());
@@ -1818,7 +1966,7 @@
     if (e.target === lightbox) lightbox.close();
   });
   document.addEventListener("keydown", (e) => {
-    if (!lightbox?.open) return;
+    if (!lightbox?.open || lbPrev?.style.display === "none") return;
     if (e.key === "ArrowRight") showLightbox(lbIndex + 1);
     if (e.key === "ArrowLeft") showLightbox(lbIndex - 1);
   });
@@ -1900,19 +2048,9 @@
   });
 
   const MAP_DATA = {
-    kolathur: {
-      title_en: "24 KT Institute — Kolathur Office",
-      title_ta: "24 KT நிறுவனம் — கொளத்தூர் அலுவலகம்",
-      addr_en: "17/85, Nehru Street, Venkateshwara Nagar, Kolathur, Chennai – 600099",
-      addr_ta: "17/85, நேரு தெரு, வெங்கடேஸ்வரா நகர், கொளத்தூர், சென்னை – 600099",
-      embed:
-        "https://www.openstreetmap.org/export/embed.html?bbox=80.1750%2C13.0950%2C80.2400%2C13.1400&layer=mapnik&marker=13.1180%2C80.2070",
-      gmaps:
-        "https://www.google.com/maps/search/?api=1&query=17%2F85+Nehru+Street+Venkateshwara+Nagar+Kolathur+Chennai+600099",
-    },
     villivakkam: {
-      title_en: "3-Day Training Venue — Villivakkam",
-      title_ta: "3 நாள் பயிற்சி இடம் — வில்லிவாக்கம்",
+      title_en: "24 KT Institute — Villivakkam",
+      title_ta: "24 KT நிறுவனம் — வில்லிவாக்கம், சென்னை",
       addr_en: "Villivakkam, Chennai · Batch: Jan 07, 08 & 09, 2027 (10 AM – 5 PM)",
       addr_ta: "வில்லிவாக்கம், சென்னை · ஜனவரி 07, 08 & 09, 2027 (காலை 10 – மாலை 5)",
       embed:
@@ -1921,7 +2059,7 @@
         "https://www.google.com/maps/search/?api=1&query=Villivakkam+Chennai+Tamil+Nadu",
     },
   };
-  let activeMapKey = "kolathur";
+  let activeMapKey = "villivakkam";
   const mapTabs = Array.from(document.querySelectorAll(".map-tab"));
   const mapIframe = document.getElementById("mapIframe");
   const mapTitle = document.getElementById("mapTitle");

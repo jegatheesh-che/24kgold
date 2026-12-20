@@ -13,15 +13,15 @@
   <meta name="author" content="A. John Antony Ramesh — 24 KT Gold Appraisal Training Institute" />
   <meta
     name="keywords"
-    content="gold appraisal training Chennai, gold appraiser course Villivakkam, jewel appraiser training Kolathur, bank jewel loan appraiser course Tamil Nadu, gold purity testing class Chennai, touchstone acid testing course, 24 KT Gold Appraisal Training Institute, A. John Antony Ramesh, thanga nagai madhippeedu payirchi Chennai"
+    content="gold appraisal training Chennai, gold appraiser course Villivakkam, jewel appraiser training Chennai, bank jewel loan appraiser course Tamil Nadu, gold purity testing class Chennai, touchstone acid testing course, 24 KT Gold Appraisal Training Institute, A. John Antony Ramesh, thanga nagai madhippeedu payirchi Chennai"
   />
   <link rel="canonical" href="https://24ktinstitute.in/" />
 
   <!-- Local GEO SEO -->
   <meta name="geo.region" content="IN-TN" />
-  <meta name="geo.placename" content="Kolathur, Villivakkam, Chennai, Tamil Nadu" />
-  <meta name="geo.position" content="13.1246;80.2121" />
-  <meta name="ICBM" content="13.1246, 80.2121" />
+  <meta name="geo.placename" content="Villivakkam, Chennai, Tamil Nadu" />
+  <meta name="geo.position" content="13.1086;80.2089" />
+  <meta name="ICBM" content="13.1086, 80.2089" />
 
   <!-- Open Graph (WhatsApp / Facebook / LinkedIn) -->
   <meta property="og:type" content="website" />
@@ -67,19 +67,16 @@
           "inLanguage": ["en", "ta"],
           "address": {
             "@type": "PostalAddress",
-            "streetAddress": "17/85, Nehru Street, Venkateshwara Nagar, Kolathur",
-            "addressLocality": "Chennai",
+            "addressLocality": "Villivakkam, Chennai",
             "addressRegion": "Tamil Nadu",
-            "postalCode": "600099",
             "addressCountry": "IN"
           },
           "geo": {
             "@type": "GeoCoordinates",
-            "latitude": 13.1246,
-            "longitude": 80.2121
+            "latitude": 13.1086,
+            "longitude": 80.2089
           },
           "areaServed": [
-            { "@type": "Place", "name": "Kolathur, Chennai" },
             { "@type": "Place", "name": "Villivakkam, Chennai" },
             { "@type": "City", "name": "Chennai" },
             { "@type": "State", "name": "Tamil Nadu" },
@@ -144,7 +141,7 @@
               "name": "When and where is the upcoming gold appraisal batch in Chennai?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "The upcoming 3-day batch is scheduled for January 07, 08, and 09, 2027, from 10:00 AM to 5:00 PM in Villivakkam, Chennai. The registered office is at 17/85, Nehru Street, Venkateshwara Nagar, Kolathur, Chennai – 600099."
+                "text": "The upcoming 3-day batch is scheduled for January 07, 08, and 09, 2027, from 10:00 AM to 5:00 PM in Villivakkam, Chennai."
               }
             },
             {
@@ -188,7 +185,7 @@
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=20261220b" />
   <script>
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.documentElement.classList.add("intro-active");
@@ -209,6 +206,9 @@
       </span>
       <span class="kural-mask">
         <span class="kural-cite">(திருக்குறள் - 267)</span>
+      </span>
+      <span class="kural-mask">
+        <span class="kural-progress" id="kuralProgress" aria-hidden="true">00%</span>
       </span>
     </div>
   </div>
@@ -257,11 +257,23 @@
     <div class="mobile-menu__meta">
       <a href="tel:+919944773929">+91 9944773929</a>
       <a href="mailto:24ktinstitute@gmail.com">24ktinstitute@gmail.com</a>
-      <span>Villivakkam &amp; Kolathur, Chennai</span>
+      <span>Villivakkam, Chennai</span>
     </div>
   </div>
 
   <main>
+    <!-- GSAP Scroll-Traveling 24 KT Crest (Hero -> About -> Course -> Founder) -->
+    <button
+      class="travel-crest"
+      id="travelCrest"
+      type="button"
+      data-view-logo
+      aria-label="View 24 KT Gold Appraisal Training Institute Official Crest"
+    >
+      <span class="travel-crest__bg" aria-hidden="true"></span>
+      <img src="images/crest.webp" alt="24 KT Gold Appraisal Training Institute Crest" width="144" height="144" />
+    </button>
+
     <!-- ======================================================================
          3-COLUMN "CONCEPT & MOOD" EDITORIAL HERO (Opens automatically after loading!)
          ====================================================================== -->
@@ -269,10 +281,22 @@
       <div class="hero-c" id="home">
             <!-- Left Cream Column -->
             <div class="hero-c__left">
-              <h1 class="hero-c__title">
-                <span data-i18n="hero_title_a">VALUE</span><br />
-                <em data-i18n="hero_title_b">OF GOLD</em>
-              </h1>
+              <div class="hero-c__top">
+                <h1 class="hero-c__title">
+                  <span data-i18n="hero_title_a">VALUE</span><br />
+                  <em data-i18n="hero_title_b">OF GOLD</em>
+                </h1>
+                <button
+                  class="crest-anchor crest-anchor--hero"
+                  id="crestAnchorHero"
+                  type="button"
+                  data-view-logo
+                  aria-label="View 24 KT Gold Appraisal Training Institute Crest"
+                >
+                  <span class="travel-crest__bg" aria-hidden="true"></span>
+                  <img src="images/crest.webp" alt="24 KT Crest" width="144" height="144" />
+                </button>
+              </div>
 
               <div class="hero-c__subblock">
                 <h2 class="hero-c__kicker" data-i18n="hero_kicker">GOLD APPRAISAL &amp; TRAINING</h2>
@@ -424,6 +448,7 @@
           <p class="about-min__desc" id="aboutDesc">
             Established in 2009 in Chennai, 24 KT Gold Appraisal Training Institute turns hands-on gold testing into trusted, bank-ready skill.
           </p>
+          <div class="crest-anchor crest-anchor--about" id="crestAnchorAbout" aria-hidden="true"></div>
         </div>
 
         <!-- Flush Right-Edge Portrait Bangles Accent (Intact, Zero Clipping!) -->
@@ -456,6 +481,7 @@
          4. GOLD JEWELRY APPRAISAL TRAINING CLASS — Alternating Tilted Cards
          ====================================================================== -->
     <section class="band-burgundy" id="course">
+      <div class="crest-anchor crest-anchor--course" id="crestAnchorCourse" aria-hidden="true"></div>
       <div class="container">
         <div class="course-head reveal">
           <span class="eyebrow eyebrow--light" data-i18n="course_eyebrow">3-Day Intensive Workshop</span>
@@ -564,11 +590,17 @@
             </p>
           </div>
 
-          <div class="explore-row" style="margin-top: 2rem;">
-            <a class="explore-link" href="about.html#founder">
-              <span data-i18n="explore_founder">Explore Founder Profile</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
-            </a>
+          <div class="founder-foot-row">
+            <div class="founder-links-group">
+              <a class="explore-link" href="about.html#founder">
+                <span data-i18n="explore_founder">Explore Founder Profile</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+              </a>
+              <a class="edii-link" href="https://www.editn.in/" target="_blank" rel="noopener noreferrer" data-i18n="edii_link">
+                EDII-TN Trainer · editn.in ↗
+              </a>
+            </div>
+            <div class="crest-anchor crest-anchor--founder" id="crestAnchorFounder" aria-hidden="true"></div>
           </div>
         </div>
       </div>
@@ -646,6 +678,24 @@
               <span>View</span>
             </span>
           </button>
+
+          <button class="gallery-tile g-span-6 img-reveal img-reveal--paper" type="button">
+            <div class="img-reveal__curtain" aria-hidden="true"></div>
+            <img src="images/edii-training-1.webp" alt="EDII-TN Gold Appraiser Training cohort with A. John Antony Ramesh" loading="lazy" width="1600" height="1200" />
+            <span class="gallery-tile__cap">
+              <span data-cap data-i18n="gal_edii_1">EDII-TN Gold Appraiser Cohort (editn.in)</span>
+              <span>View</span>
+            </span>
+          </button>
+
+          <button class="gallery-tile g-span-6 img-reveal img-reveal--sand" type="button">
+            <div class="img-reveal__curtain" aria-hidden="true"></div>
+            <img src="images/edii-training-2.webp" alt="EDII-TN Entrepreneurship Development and Innovation Institute training batch" loading="lazy" width="1600" height="1200" />
+            <span class="gallery-tile__cap">
+              <span data-cap data-i18n="gal_edii_2">EDII-TN Workshop Batch — Chennai (editn.in)</span>
+              <span>View</span>
+            </span>
+          </button>
         </div>
 
         <div class="explore-row explore-row--center">
@@ -674,7 +724,7 @@
           <div class="contact-minimal__meta">
             <a href="tel:+919944773929">+91 9944773929</a>
             <a href="mailto:24ktinstitute@gmail.com">24ktinstitute@gmail.com</a>
-            <span>Kolathur &amp; Villivakkam, Chennai</span>
+            <span>Villivakkam, Chennai</span>
           </div>
 
           <div class="contact-minimal__actions">
@@ -699,13 +749,13 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <div class="footer-brand-lockup">
-            <img src="images/crest.webp" alt="24 KT Crest" width="44" height="44" />
+          <button class="footer-brand-lockup" type="button" data-view-logo aria-label="View 24 KT Crest full size">
+            <img src="images/crest.webp" alt="24 KT Crest" width="48" height="48" />
             <div>
               <strong>24 KT</strong>
               <span>Gold Appraisal Institute</span>
             </div>
-          </div>
+          </button>
           <p data-i18n="footer_desc">
             Practical, ethical gold appraisal training in Chennai since 2009. Equipping aspiring appraisers with Trust • Technique • Training.
           </p>
@@ -729,7 +779,7 @@
             <li><a href="https://wa.me/919944773929" target="_blank" rel="noopener" data-i18n="wa_direct">WhatsApp Direct →</a></li>
             <li><a href="mailto:24ktinstitute@gmail.com">24ktinstitute@gmail.com</a></li>
             <li style="color: rgba(255,255,255,0.72); font-size: 0.85rem; line-height: 1.55; margin-top: 0.35rem;">
-              17/85, Nehru Street, Venkateshwara Nagar,<br />Kolathur, Chennai – 600099
+              Villivakkam, Chennai
             </li>
           </ul>
         </div>
@@ -771,6 +821,6 @@
   <!-- GSAP 3 + ScrollTrigger (with graceful fallback in js/main.js) -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=20261220b" defer></script>
 </body>
 </html>
