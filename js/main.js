@@ -136,6 +136,22 @@
       gal_edii_1: "EDII-TN Gold Appraiser Cohort (editn.in)",
       gal_edii_2: "EDII-TN Workshop Batch — Chennai (editn.in)",
       edii_link: "EDII-TN Trainer · editn.in ↗",
+      edii_eyebrow: "Institutional Training · 2026",
+      edii_title: "EDII-TN <em>Gold Appraiser Programme</em>",
+      edii_desc:
+        "A. John Antony Ramesh serves as Jewel Appraiser Course Trainer for EDII (Entrepreneurship Development and Innovation Institute, Tamil Nadu), equipping cohorts with practical purity testing and bank-grade valuation skills.",
+      edii_card1_tag: "01 · Programme Briefing",
+      edii_card1_t: "Gold Appraiser Training Programme",
+      edii_card1_d:
+        "A. John Antony Ramesh addressing the EDII-TN தங்க நகை மதிப்பீட்டாளர் (Gold Appraiser) training session.",
+      edii_card2_tag: "02 · Cohort Session",
+      edii_card2_t: "EDII-TN Certified Batch",
+      edii_card2_d:
+        "2026 EDII-TN Gold Appraiser cohort gathered with lead trainer A. John Antony Ramesh.",
+      edii_card3_tag: "03 · Batch Graduation",
+      edii_card3_t: "Hands-On Appraisal Graduates",
+      edii_card3_d:
+        "Participants completing practical touchstone, acid testing, and bank valuation modules at EDII-TN.",
 
       enq_eyebrow: "Admissions Open",
       enq_title: "Begin Your <em>Appraisal</em> Career.",
@@ -391,6 +407,22 @@
       gal_edii_1: "EDII-TN தங்க மதிப்பீட்டாளர் பயிற்சி குழு (editn.in)",
       gal_edii_2: "EDII-TN பயிற்சித் தொகுதி — சென்னை (editn.in)",
       edii_link: "EDII-TN பயிற்சியாளர் · editn.in ↗",
+      edii_eyebrow: "நிறுவனப் பயிற்சி · 2026",
+      edii_title: "EDII-TN <em>தங்க நகை மதிப்பீட்டாளர் பயிற்சி</em>",
+      edii_desc:
+        "தமிழ்நாடு தொழில்முனைவோர் மேம்பாடு மற்றும் புத்தாக்க நிறுவனத்தில் (EDII-TN) ஏ. ஜான் ஆண்டனி ரமேஷ் நகை மதிப்பீட்டாளர் பயிற்சியாளராகச் செயல்பட்டு, நேரடி தூய்மைச் சோதனை மற்றும் வங்கி மதிப்பீட்டுத் திறன்களைப் பயிற்றுவிக்கிறார்.",
+      edii_card1_tag: "01 · பயிற்சி அறிமுகம்",
+      edii_card1_t: "தங்க நகை மதிப்பீட்டாளர் பயிற்சித் திட்டம்",
+      edii_card1_d:
+        "EDII-TN தங்க நகை மதிப்பீட்டாளர் பயிற்சி வகுப்பில் உரையாற்றும் ஏ. ஜான் ஆண்டனி ரமேஷ்.",
+      edii_card2_tag: "02 · பயிற்சி அணி",
+      edii_card2_t: "EDII-TN சான்றிதழ் பெற்ற அணி",
+      edii_card2_d:
+        "2026 EDII-TN தங்க நகை மதிப்பீட்டாளர் அணியுடன் தலைமைப் பயிற்சியாளர் ஏ. ஜான் ஆண்டனி ரமேஷ்.",
+      edii_card3_tag: "03 · பயிற்சி நிறைவு",
+      edii_card3_t: "நேரடி நகை மதிப்பீட்டுப் பட்டதாரிகள்",
+      edii_card3_d:
+        "EDII-TN வகுப்பில் உரைகல், அமிலச் சோதனை மற்றும் வங்கி மதிப்பீட்டுப் பயிற்சியை நிறைவு செய்தவர்கள்.",
 
       enq_eyebrow: "முன்பதிவு தொடக்கம்",
       enq_title: "உங்கள் <em>மதிப்பீட்டுப்</em> பயணத்தைத் தொடங்குங்கள்.",
