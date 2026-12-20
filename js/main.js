@@ -60,7 +60,7 @@
       mission_k: "Mission",
       mission_t: "Real Tools. Real Confidence. Real Careers.",
       mission_b:
-        "To provide hands-on, practical training that equips aspiring professionals to accurately assess the Value of Gold and build rewarding careers in banking, finance, and the jewelry sector.",
+        "To provide hands-on, practical training that equips aspiring professionals to accurately assess the Value of Gold and build rewarding careers in banking, finance, and the jewellery sector.",
 
       pillar_1_t: "Trust",
       pillar_1_d:
@@ -90,7 +90,7 @@
       explore_gallery: "Explore Full Gallery",
 
       course_eyebrow: "3-Day Intensive Workshop",
-      course_title: "Gold Jewelry Appraisal <em>Training Class</em>",
+      course_title: "Gold Jewellery Appraisal <em>Training Class</em>",
       c_card1_k: "Module 01",
       c_card1_t: "Purity & <em>Acid Testing</em>",
       c_card1_d:
@@ -190,7 +190,7 @@
       mission_k: "Mission",
       mission_t: "Real Tools. Real Confidence. Real Careers.",
       mission_b:
-        "To provide hands-on, practical training that equips aspiring professionals to accurately assess the Value of Gold and build rewarding careers in banking, finance, and the jewelry sector.",
+        "To provide hands-on, practical training that equips aspiring professionals to accurately assess the Value of Gold and build rewarding careers in banking, finance, and the jewellery sector.",
       ab_exp_k: "Track Record",
       ab_exp_t: "23+ Years of <em>Real Experience</em>",
       led_1_t: "2026",
@@ -210,7 +210,7 @@
       cr_el_title:
         '<span class="el-hero__word1">gold</span><em class="el-hero__word2">appraisal</em>',
       cr_hero_note:
-        "A 3-day intensive workshop teaching real touchstone rubbing, acid testing, wastage math, and fake-jewelry detection—built for jobs in banks and finance institutions.",
+        "A 3-day intensive workshop teaching real touchstone rubbing, acid testing, wastage math, and fake-jewellery detection—built for jobs in banks and finance institutions.",
       cr_spec_1_k: "Schedule",
       cr_spec_1_v: "3 Days · 10:00 AM – 5:00 PM",
       cr_spec_2_k: "Eligibility",
@@ -247,7 +247,7 @@
         "Essential alloying knowledge, melting behavior, hallmark awareness, and how copper, silver, or zinc affect color, weight, and test reactions.",
       syl_7_t: "Risk Involved in Uncommon Items",
       syl_7_d:
-        "Assess complex ornaments — hollow bangles, enamel work, threaded beads, wax-filled pieces, and stone-heavy jewelry — to prevent valuation loss.",
+        "Assess complex ornaments — hollow bangles, enamel work, threaded beads, wax-filled pieces, and stone-heavy jewellery — to prevent valuation loss.",
       syl_8_t: "Gross Weight & Net Weight Calculation",
       syl_8_d:
         "Step-by-step bank valuation sheet math: gross weight, permissible deductions, net gold weight, purity conversion, and 75% loan-to-value calculation.",
@@ -1026,7 +1026,7 @@
       l1_en: "Our",
       l2_en: "mission",
       desc_en:
-        "To equip aspiring professionals through real tools and practical training to build confident careers in banking, finance, and jewelry.",
+        "To equip aspiring professionals through real tools and practical training to build confident careers in banking, finance, and jewellery.",
       l1_ta: "எங்கள்",
       l2_ta: "இலக்கு",
       desc_ta:
@@ -1949,7 +1949,7 @@
     }
   };
 
-  /* Homepage Center Gold Jewelry Slider */
+  /* Homepage Center Gold Jewellery Slider */
   initEditorialSlider({
     sliderId: "heroSlider",
     imgId: "heroHaramImg",
@@ -2110,7 +2110,7 @@
       },
       {
         src: "images/batch-group-2.webp",
-        alt: "Students completing the 3-day gold jewelry appraisal training workshop",
+        alt: "Students completing the 3-day gold jewellery appraisal training workshop",
         alt_ta: "3 நாள் தங்க நகை மதிப்பீட்டுப் பயிற்சி முடித்த மாணவர்கள்",
         label_en: "Workshop Batch",
         label_ta: "பயிற்சித் தொகுதி",
@@ -2261,7 +2261,7 @@
 
     const lines = [
       "Hello 24 KT Gold Appraisal Training Institute,",
-      "I would like to enquire about the upcoming 3-Day Gold Jewelry Appraisal Workshop (Jan 07–09, 2027, Villivakkam, Chennai).",
+      "I would like to enquire about the upcoming 3-Day Gold Jewellery Appraisal Workshop (Jan 07–09, 2027, Villivakkam, Chennai).",
       "",
       `Name: ${name}`,
       `Phone: ${phone}`,
