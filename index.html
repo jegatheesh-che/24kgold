@@ -188,7 +188,7 @@
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/styles.css?v=20261220c" />
+  <link rel="stylesheet" href="css/styles.css?v=20261220f" />
   <script>
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.documentElement.classList.add("intro-active");
@@ -198,21 +198,53 @@
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Minimal Thirukkural 267 Loading Overlay -> Auto-Opens Hero with Parallax -->
+  <!-- 1–24 Gold Bar Ring Loading Overlay -> Auto-Opens Hero with Parallax -->
   <div class="intro-overlay" id="introOverlay" role="status" aria-label="Loading 24 KT Gold Appraisal Training Institute">
-    <div class="kural-only" id="kuralOnly" lang="ta">
-      <span class="kural-mask">
-        <span class="kural-line">சுடச்சுடரும் பொன்போல் ஒளிவிடும் துன்பம்</span>
-      </span>
-      <span class="kural-mask">
-        <span class="kural-line">சுடச்சுட நோற்கிற் பவர்க்கு.</span>
-      </span>
-      <span class="kural-mask">
-        <span class="kural-cite">(திருக்குறள் - 267)</span>
-      </span>
-      <span class="kural-mask">
-        <span class="kural-progress" id="kuralProgress" aria-hidden="true">00%</span>
-      </span>
+    <div class="gold-loader" id="goldLoader">
+      <div class="dial-wrap">
+        <svg
+          class="dial-svg"
+          id="goldDialSvg"
+          viewBox="0 0 440 440"
+          role="img"
+          aria-labelledby="dialTitle"
+        >
+          <title id="dialTitle">24 Gold Bars Loading Ring</title>
+          <defs>
+            <linearGradient id="goldFaceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFF2B8" />
+              <stop offset="35%" stop-color="#E7BA4F" />
+              <stop offset="75%" stop-color="#CA9322" />
+              <stop offset="100%" stop-color="#A87210" />
+            </linearGradient>
+            <linearGradient id="goldTopBevel" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#FFF8D8" />
+              <stop offset="100%" stop-color="#F1CB6B" />
+            </linearGradient>
+            <linearGradient id="goldSideBevel" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#B07914" />
+              <stop offset="100%" stop-color="#6B4406" />
+            </linearGradient>
+            <filter id="barDrop" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#5a3b08" flood-opacity="0.22" />
+            </filter>
+          </defs>
+          <g id="ghostRing"></g>
+          <g id="barsRing"></g>
+        </svg>
+
+        <div class="dial-shine" id="dialShine" aria-hidden="true"></div>
+
+        <div class="dial-center">
+          <div class="dial-num" id="dialNum" aria-live="polite">01</div>
+          <div class="dial-kt" id="dialKt">24 KT · PURE</div>
+        </div>
+      </div>
+
+      <div class="gold-loader__meta">
+        <p class="gold-loader__brand">24 KT <em>Gold Appraisal</em> Training Institute</p>
+        <p class="gold-loader__sub">Trust · Technique · Training</p>
+      </div>
     </div>
   </div>
 
@@ -405,6 +437,33 @@
           <span class="stat__num" data-count="19">19</span>
           <span class="stat__label" data-i18n="stat_4_label">Years in Banking</span>
           <span class="stat__note" data-i18n="stat_4_note">TNSC Bank · Vigilance &amp; Branch</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2B. THIRUKKURAL 267 — GUIDING WISDOM SECTION (GSAP Animated)
+         ====================================================================== -->
+    <section class="kural-band" id="thirukkural" aria-labelledby="kuralSectionTitle">
+      <div class="container">
+        <div class="kural-band__inner">
+          <span class="kural-band__rule" id="kuralBandRuleTop" aria-hidden="true"></span>
+          <span class="eyebrow kural-band__eyebrow" id="kuralSectionTitle" data-i18n="kural_eyebrow">
+            Thirukkural · 267
+          </span>
+          <blockquote class="kural-band__quote" lang="ta">
+            <span class="kural-band__mask">
+              <span class="kural-band__line">சுடச்சுடரும் பொன்போல் ஒளிவிடும் துன்பம்</span>
+            </span>
+            <span class="kural-band__mask">
+              <span class="kural-band__line">சுடச்சுட நோற்கிற் பவர்க்கு.</span>
+            </span>
+          </blockquote>
+          <p class="kural-band__cite" data-i18n="kural_cite">— திருக்குறள் 267 · Thiruvalluvar</p>
+          <p class="kural-band__meaning" data-i18n="kural_meaning">
+            Like pure gold that shines brighter the more it is refined in fire, disciplined practice turns skill into lasting brilliance.
+          </p>
+          <span class="kural-band__rule" id="kuralBandRuleBottom" aria-hidden="true"></span>
         </div>
       </div>
     </section>
@@ -791,6 +850,7 @@
       <div class="footer-bottom">
         <span data-i18n="footer_copy">© 2026 24 KT Gold Appraisal Training Institute. All rights reserved.</span>
         <span>ESTD 2009 · Trust · Technique · Training</span>
+        <span>Built by <a class="footer-credit" href="https://jegatheeeshwebstudio.online" target="_blank" rel="noopener noreferrer">jegatheeeshwebstudio.online</a></span>
       </div>
     </div>
   </footer>

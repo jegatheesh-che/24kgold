@@ -136,6 +136,10 @@
       gal_edii_1: "EDII-TN Gold Appraiser Cohort (editn.in)",
       gal_edii_2: "EDII-TN Workshop Batch — Chennai (editn.in)",
       edii_link: "EDII-TN Trainer · editn.in ↗",
+      kural_eyebrow: "Thirukkural · 267",
+      kural_cite: "— திருக்குறள் 267 · Thiruvalluvar",
+      kural_meaning:
+        "Like pure gold that shines brighter the more it is refined in fire, disciplined practice turns skill into lasting brilliance.",
       edii_eyebrow: "Institutional Training · 2026",
       edii_title: "EDII-TN <em>Gold Appraiser Programme</em>",
       edii_desc:
@@ -407,6 +411,10 @@
       gal_edii_1: "EDII-TN தங்க மதிப்பீட்டாளர் பயிற்சி குழு (editn.in)",
       gal_edii_2: "EDII-TN பயிற்சித் தொகுதி — சென்னை (editn.in)",
       edii_link: "EDII-TN பயிற்சியாளர் · editn.in ↗",
+      kural_eyebrow: "திருக்குறள் · 267",
+      kural_cite: "— திருக்குறள் 267 · திருவள்ளுவர்",
+      kural_meaning:
+        "நெருப்பில் சுடச் சுடப் பொன் ஒளிவிடுவது போல, விடாமுயற்சியும் பயிற்சியும் ஒருவரது திறமையை மெருகேற்றி ஒளிரச் செய்யும்.",
       edii_eyebrow: "நிறுவனப் பயிற்சி · 2026",
       edii_title: "EDII-TN <em>தங்க நகை மதிப்பீட்டாளர் பயிற்சி</em>",
       edii_desc:
@@ -646,7 +654,7 @@
     "(prefers-reduced-motion: reduce)"
   ).matches;
   const introOverlay = document.getElementById("introOverlay");
-  const kuralWrap = document.getElementById("kuralOnly");
+  const kuralWrap = document.getElementById("goldLoader") || document.getElementById("kuralOnly");
   const heroStage = document.getElementById("heroStage");
   const heroLeft = document.querySelector(".hero-c__left");
   const heroCenter = document.querySelector(".hero-c__center");
@@ -731,20 +739,80 @@
       if (c && window.gsap) gsap.set(c, { scaleY: 1, autoAlpha: 1 });
     });
 
-    // Smooth 00% -> 100% progress counter while visitor reads Thirukkural 267
-    const kuralProg = document.getElementById("kuralProgress");
-    const holdMs = 3600;
-    if (kuralProg) {
-      kuralProg.textContent = "00%";
-      const startAt = performance.now();
-      const tickProg = (now) => {
-        const raw = Math.min(1, Math.max(0, (now - startAt) / (holdMs - 180)));
-        const eased = 1 - Math.pow(1 - raw, 2.2);
-        const pct = Math.min(100, Math.max(0, Math.round(eased * 100)));
-        kuralProg.textContent = `${String(pct).padStart(2, "0")}%`;
-        if (raw < 1) requestAnimationFrame(tickProg);
+    // Build & run 1–24 Beveled Gold Bar Ring sequence
+    const ghostRing = document.getElementById("ghostRing");
+    const barsRing = document.getElementById("barsRing");
+    const dialNum = document.getElementById("dialNum");
+    const dialKt = document.getElementById("dialKt");
+    const dialShine = document.getElementById("dialShine");
+    const holdMs = 3150;
+
+    if (ghostRing && barsRing) {
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const TOTAL_BARS = 24;
+      const CX = 220;
+      const CY = 220;
+      const RING_R = 148;
+      const BAR_W = 24;
+      const BAR_H = 52;
+      const makeEl = (tag, attrs) => {
+        const el = document.createElementNS(SVG_NS, tag);
+        Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+        return el;
       };
-      requestAnimationFrame(tickProg);
+
+      if (!barsRing.childElementCount) {
+        for (let i = 0; i < TOTAL_BARS; i++) {
+          const deg = i * (360 / TOTAL_BARS);
+          const x = CX - BAR_W / 2;
+          const y = CY - RING_R - BAR_H / 2;
+          ghostRing.appendChild(
+            makeEl("rect", {
+              class: "bar-ghost",
+              x,
+              y,
+              width: BAR_W,
+              height: BAR_H,
+              rx: 4,
+              transform: `rotate(${deg} ${CX} ${CY})`,
+            })
+          );
+          const rotWrap = makeEl("g", { transform: `rotate(${deg} ${CX} ${CY})` });
+          const g = makeEl("g", { class: "gold-bar", filter: "url(#barDrop)" });
+          g.appendChild(makeEl("rect", { x, y, width: BAR_W, height: BAR_H, rx: 4, fill: "url(#goldSideBevel)" }));
+          g.appendChild(makeEl("rect", { x: x + 1, y: y + 1, width: BAR_W - 3, height: BAR_H - 3, rx: 3.2, fill: "url(#goldTopBevel)" }));
+          g.appendChild(makeEl("rect", { class: "bar-face", x: x + 3.2, y: y + 3.2, width: BAR_W - 6.4, height: BAR_H - 6.4, rx: 2, fill: "url(#goldFaceGrad)" }));
+          rotWrap.appendChild(g);
+          barsRing.appendChild(rotWrap);
+        }
+      }
+
+      const barGroups = Array.from(barsRing.querySelectorAll(".gold-bar"));
+      barGroups.forEach((g) => g.classList.remove("is-lit", "is-flash"));
+      dialKt?.classList.remove("is-visible");
+      dialShine?.classList.remove("is-sweeping");
+      if (dialNum) dialNum.textContent = "01";
+
+      const stepMs = 100;
+      for (let i = 0; i < TOTAL_BARS; i++) {
+        setTimeout(() => {
+          const bar = barGroups[i];
+          if (!bar) return;
+          bar.classList.add("is-lit", "is-flash");
+          setTimeout(() => bar.classList.remove("is-flash"), 200);
+          if (dialNum) {
+            dialNum.textContent = String(i + 1).padStart(2, "0");
+            dialNum.classList.add("is-bump");
+            setTimeout(() => dialNum.classList.remove("is-bump"), 110);
+          }
+          if (i === TOTAL_BARS - 1) {
+            setTimeout(() => {
+              dialKt?.classList.add("is-visible");
+              dialShine?.classList.add("is-sweeping");
+            }, 120);
+          }
+        }, 120 + i * stepMs);
+      }
     }
 
     if (window.gsap) {
@@ -1052,6 +1120,50 @@
       });
     });
 
+    // Thirukkural 267 Home Section (GSAP masked line & gold rule reveal)
+    if (document.getElementById("thirukkural")) {
+      const kuralSectionTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#thirukkural",
+          start: "top 82%",
+          once: true,
+        },
+      });
+      kuralSectionTl
+        .from(["#kuralBandRuleTop", "#kuralBandRuleBottom"], {
+          scaleX: 0,
+          duration: 0.85,
+          stagger: 0.12,
+          ease: "power3.inOut",
+        })
+        .from(
+          ".kural-band__eyebrow",
+          { y: 14, opacity: 0, duration: 0.6, ease: "power3.out" },
+          0.12
+        )
+        .from(
+          ".kural-band__line",
+          {
+            yPercent: 115,
+            duration: 0.95,
+            stagger: 0.16,
+            ease: "power4.out",
+          },
+          0.18
+        )
+        .from(
+          [".kural-band__cite", ".kural-band__meaning"],
+          {
+            y: 18,
+            opacity: 0,
+            duration: 0.75,
+            stagger: 0.12,
+            ease: "power3.out",
+          },
+          0.42
+        );
+    }
+
     // Awwwards-grade "Who We Are" GSAP Entrance + Scrubbed Parallax!
     if (document.getElementById("about")) {
       const aboutTl = gsap.timeline({
@@ -1228,8 +1340,8 @@
         const pC = getAnchorPos(aCourse);
         const pF = getAnchorPos(aFounder);
 
-        const sHero = 0;
-        const sAbout = Math.max(sHero + 120, pA.docY - vh * 0.56);
+        const sAbout = Math.max(240, pA.docY - vh * 0.56);
+        const sLeaveHero = Math.max(0, sAbout - vh * 0.52);
         const sCourse = Math.max(sAbout + 120, pC.docY - vh * 0.5);
         const sFounder = Math.max(sCourse + 120, pF.docY - vh * 0.68);
 
@@ -1239,11 +1351,11 @@
         const sc = pH.scale;
         let rot = 0;
 
-        if (sy <= sHero) {
+        if (sy <= sLeaveHero) {
           cx = pH.cx;
           cy = pH.cy;
         } else if (sy < sAbout) {
-          const t = easeInOutSine((sy - sHero) / (sAbout - sHero));
+          const t = easeInOutSine((sy - sLeaveHero) / (sAbout - sLeaveHero));
           cx = pH.cx + (pA.cx - pH.cx) * t;
           cy = pH.cy + (pA.cy - pH.cy) * t;
           rot = Math.sin(t * Math.PI) * 14;

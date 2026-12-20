@@ -529,6 +529,10 @@ html.intro-active body {
   overflow: hidden;
   height: 100svh;
 }
+html.intro-active .pill-nav-wrap {
+  opacity: 0;
+  pointer-events: none;
+}
 
 .intro-overlay {
   position: fixed;
@@ -539,7 +543,12 @@ html.intro-active body {
   justify-content: center;
   text-align: center;
   padding-inline: clamp(1.25rem, 4vw, 3rem);
-  background: var(--paper);
+  background: radial-gradient(
+    circle at 50% 42%,
+    #ffffff 0%,
+    var(--cream) 48%,
+    var(--paper) 100%
+  );
   will-change: transform, opacity;
 }
 .intro-overlay.is-done {
@@ -547,62 +556,227 @@ html.intro-active body {
   pointer-events: none;
 }
 
-.kural-only {
+/* 1–24 Gold Bar Ring Loader */
+.gold-loader {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.35rem;
+  justify-content: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 480px;
   will-change: transform, opacity;
 }
-.kural-mask {
+.dial-wrap {
+  position: relative;
+  width: min(74vw, 340px);
+  height: min(74vw, 340px);
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 24px 44px rgba(22, 17, 18, 0.08));
+}
+.dial-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.bar-ghost {
+  fill: rgba(22, 17, 18, 0.045);
+  stroke: rgba(156, 107, 18, 0.14);
+  stroke-width: 1;
+}
+.gold-bar {
+  opacity: 0;
+  transform: scale(0.55);
+  transform-origin: center;
+  transform-box: fill-box;
+  transition: opacity 0.28s var(--ease-editorial),
+    transform 0.42s cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+.gold-bar.is-lit {
+  opacity: 1;
+  transform: scale(1);
+}
+.gold-bar.is-flash .bar-face {
+  filter: brightness(1.22);
+}
+.bar-face {
+  transition: filter 0.35s ease;
+}
+.dial-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.dial-num {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(3.3rem, 11vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(
+    175deg,
+    #fff4c2 0%,
+    #e8be58 28%,
+    #c89222 68%,
+    #8e5e0b 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(122, 79, 8, 0.38))
+    drop-shadow(0 10px 18px rgba(156, 107, 18, 0.16));
+  transition: transform 0.18s var(--ease-editorial);
+}
+.dial-num.is-bump {
+  transform: scale(1.06);
+}
+.dial-kt {
+  margin-top: 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.5s var(--ease-editorial),
+    transform 0.5s var(--ease-editorial);
+}
+.dial-kt.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.dial-shine {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(255, 245, 200, 0.55) 28deg,
+    transparent 62deg,
+    transparent 360deg
+  );
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 54px),
+    #000 calc(100% - 52px)
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 54px),
+    #000 calc(100% - 52px)
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+.dial-shine.is-sweeping {
+  animation: shineSweep 1.1s var(--ease-editorial) forwards;
+}
+@keyframes shineSweep {
+  0% {
+    opacity: 0;
+    transform: rotate(-30deg);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(330deg);
+  }
+}
+.gold-loader__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+.gold-loader__brand {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.gold-loader__brand em {
+  font-style: italic;
+  color: var(--burgundy);
+}
+.gold-loader__sub {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   THIRUKKURAL 267 — HOME PAGE EDITORIAL WISDOM BAND
+   ========================================================================== */
+.kural-band {
+  padding: clamp(3.25rem, 6vw, 5rem) 0;
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+}
+.kural-band__inner {
+  max-width: 860px;
+  margin-inline: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.kural-band__rule {
+  display: block;
+  width: min(180px, 42vw);
+  height: 1px;
+  background: var(--gold-foil);
+  transform-origin: center center;
+}
+.kural-band__eyebrow {
+  margin-top: 1.5rem;
+}
+.kural-band__quote {
+  margin: 1.15rem 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+.kural-band__mask {
   overflow: hidden;
   display: block;
 }
-.kural-line {
+.kural-band__line {
   display: inline-block;
   font-family: var(--font-tamil-serif);
   font-weight: 600;
-  font-size: clamp(1.12rem, 2.55vw, 2.15rem);
-  line-height: 1.56;
+  font-size: clamp(1.12rem, 2.35vw, 1.9rem);
+  line-height: 1.55;
   color: var(--burgundy);
-  white-space: nowrap;
-  transform: translateY(115%);
-  animation: kuralRise 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-.kural-mask:nth-child(1) .kural-line {
-  animation-delay: 0.15s;
-}
-.kural-mask:nth-child(2) .kural-line {
-  animation-delay: 0.42s;
-}
-.kural-cite {
-  display: inline-block;
-  margin-top: 0.85rem;
+.kural-band__cite {
+  margin-top: 0.9rem;
   font-family: var(--font-tamil-sans);
   font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  color: var(--ink-soft);
-  transform: translateY(120%);
-  animation: kuralRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.78s forwards;
-}
-.kural-progress {
-  display: inline-block;
-  margin-top: 1.55rem;
-  font-family: var(--font-sans);
-  font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.24em;
-  font-variant-numeric: tabular-nums;
-  color: var(--burgundy);
-  opacity: 0.82;
-  transform: translateY(120%);
-  animation: kuralRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.85s forwards;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
 }
-@keyframes kuralRise {
-  to {
-    transform: translateY(0);
-  }
+.kural-band__meaning {
+  margin-top: 0.85rem;
+  margin-bottom: 1.5rem;
+  max-width: 58ch;
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--ink-muted);
 }
 
 /* Full 100svh 3-Column Hero (sits at y = 0 right after opening glides up!) */
@@ -3228,6 +3402,15 @@ html[lang="ta"] .founder-ed__heading {
   gap: 1rem;
   font-size: 0.78rem;
   color: rgba(255, 255, 255, 0.7);
+}
+.footer-credit {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.25s ease;
+}
+.footer-credit:hover {
+  color: var(--gold-light);
 }
 
 /* ==========================================================================

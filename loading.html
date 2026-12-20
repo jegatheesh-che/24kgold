@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loading Prototype — 24 KT Gold Appraisal Training Institute</title>
+  <link rel="icon" href="images/crest.webp" type="image/webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --cream: #faf8f4;
+      --paper: #f5f2ec;
+      --ink: #161112;
+      --ink-muted: #5a5253;
+      --burgundy: #6d011a;
+      --gold-light: #f6e29c;
+      --gold-mid: #d4a134;
+      --gold-deep: #9c6b12;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 42%, #ffffff 0%, var(--cream) 48%, var(--paper) 100%);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      padding: 1.5rem;
+    }
+
+    .loader-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.75rem;
+      width: 100%;
+      max-width: 520px;
+      text-align: center;
+    }
+
+    .dial-wrap {
+      position: relative;
+      width: min(78vw, 370px);
+      height: min(78vw, 370px);
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 24px 44px rgba(22, 17, 18, 0.08));
+    }
+
+    .dial-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Ghost slot behind each of the 24 bars */
+    .bar-ghost {
+      fill: rgba(22, 17, 18, 0.045);
+      stroke: rgba(156, 107, 18, 0.14);
+      stroke-width: 1;
+    }
+
+    /* Active 3D beveled gold bar */
+    .gold-bar {
+      opacity: 0;
+      transform: scale(0.55);
+      transform-origin: center;
+      transform-box: fill-box;
+      transition:
+        opacity 0.28s var(--ease),
+        transform 0.42s cubic-bezier(0.34, 1.45, 0.64, 1);
+    }
+
+    .gold-bar.is-lit {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .gold-bar.is-flash .bar-face {
+      filter: brightness(1.22);
+    }
+
+    .bar-face {
+      transition: filter 0.35s ease;
+    }
+
+    /* Center 1 -> 24 metallic gold readout */
+    .dial-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .dial-num {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: clamp(3.6rem, 12vw, 5.4rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(
+        175deg,
+        #fff4c2 0%,
+        #e8be58 28%,
+        #c89222 68%,
+        #8e5e0b 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter:
+        drop-shadow(0 2px 0 rgba(122, 79, 8, 0.38))
+        drop-shadow(0 10px 18px rgba(156, 107, 18, 0.16));
+      transition: transform 0.18s var(--ease);
+    }
+
+    .dial-num.is-bump {
+      transform: scale(1.06);
+    }
+
+    .dial-kt {
+      margin-top: 0.45rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+    }
+
+    .dial-kt.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Ring completion golden shimmer */
+    .dial-shine {
+      position: absolute;
+      inset: 6%;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(255, 245, 200, 0.55) 28deg,
+        transparent 62deg,
+        transparent 360deg
+      );
+      -webkit-mask: radial-gradient(
+        farthest-side,
+        transparent calc(100% - 54px),
+        #000 calc(100% - 52px)
+      );
+      mask: radial-gradient(
+        farthest-side,
+        transparent calc(100% - 54px),
+        #000 calc(100% - 52px)
+      );
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .dial-shine.is-sweeping {
+      animation: shineSweep 1.15s var(--ease) forwards;
+    }
+
+    @keyframes shineSweep {
+      0% {
+        opacity: 0;
+        transform: rotate(-30deg);
+      }
+      25% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: rotate(330deg);
+      }
+    }
+
+    .loader-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .loader-brand {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.2rem, 2.8vw, 1.5rem);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+
+    .loader-brand em {
+      font-style: italic;
+      color: var(--burgundy);
+    }
+
+    .loader-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .replay-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.4rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(22, 17, 18, 0.1);
+      box-shadow: 0 10px 26px rgba(22, 17, 18, 0.06);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
+    }
+
+    .replay-bar.is-ready {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .replay-btn {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.58rem 1.25rem;
+      background: var(--burgundy);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .replay-btn:hover {
+      background: #4e0113;
+      transform: translateY(-1px);
+    }
+
+    .replay-status {
+      padding: 0 0.9rem 0 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gold-bar,
+      .dial-num,
+      .dial-kt,
+      .replay-bar {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="loader-stage" aria-label="24 Karat Gold Bar Loading Animation">
+    <div class="dial-wrap">
+      <svg
+        class="dial-svg"
+        id="goldDialSvg"
+        viewBox="0 0 440 440"
+        role="img"
+        aria-labelledby="dialTitle"
+      >
+        <title id="dialTitle">24 Gold Bars Loading Ring</title>
+        <defs>
+          <!-- Satin top face of each gold bar -->
+          <linearGradient id="goldFaceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFF2B8" />
+            <stop offset="35%" stop-color="#E7BA4F" />
+            <stop offset="75%" stop-color="#CA9322" />
+            <stop offset="100%" stop-color="#A87210" />
+          </linearGradient>
+
+          <!-- Bright top-left chamfer -->
+          <linearGradient id="goldTopBevel" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#FFF8D8" />
+            <stop offset="100%" stop-color="#F1CB6B" />
+          </linearGradient>
+
+          <!-- Deep right/bottom chamfer for 3D bullion relief -->
+          <linearGradient id="goldSideBevel" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#B07914" />
+            <stop offset="100%" stop-color="#6B4406" />
+          </linearGradient>
+
+          <filter id="barDrop" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#5a3b08" flood-opacity="0.22" />
+          </filter>
+        </defs>
+
+        <!-- Ghost ring & 24 active beveled gold bars injected here -->
+        <g id="ghostRing"></g>
+        <g id="barsRing"></g>
+      </svg>
+
+      <div class="dial-shine" id="dialShine" aria-hidden="true"></div>
+
+      <div class="dial-center">
+        <div class="dial-num" id="dialNum" aria-live="polite">01</div>
+        <div class="dial-kt" id="dialKt">24 KT · PURE</div>
+      </div>
+    </div>
+
+    <div class="loader-meta">
+      <p class="loader-brand">24 KT <em>Gold Appraisal</em> Training Institute</p>
+      <p class="loader-sub">Trust · Technique · Training</p>
+    </div>
+
+    <div class="replay-bar" id="replayBar">
+      <button class="replay-btn" id="replayBtn" type="button">Replay 1–24</button>
+      <span class="replay-status" id="replayStatus">24 / 24 Bars</span>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const TOTAL_BARS = 24;
+      const CX = 220;
+      const CY = 220;
+      const RING_R = 148;
+      const BAR_W = 24;
+      const BAR_H = 52;
+
+      const ghostRing = document.getElementById("ghostRing");
+      const barsRing = document.getElementById("barsRing");
+      const dialNum = document.getElementById("dialNum");
+      const dialKt = document.getElementById("dialKt");
+      const dialShine = document.getElementById("dialShine");
+      const replayBar = document.getElementById("replayBar");
+      const replayBtn = document.getElementById("replayBtn");
+      const replayStatus = document.getElementById("replayStatus");
+
+      const makeEl = (tag, attrs) => {
+        const el = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, String(v));
+        }
+        return el;
+      };
+
+      const barGroups = [];
+
+      // Build 24 radial beveled gold bars around the circle starting at 12 o'clock
+      for (let i = 0; i < TOTAL_BARS; i++) {
+        const deg = i * (360 / TOTAL_BARS);
+        const x = CX - BAR_W / 2;
+        const y = CY - RING_R - BAR_H / 2;
+
+        // Ghost slot
+        const ghost = makeEl("rect", {
+          class: "bar-ghost",
+          x,
+          y,
+          width: BAR_W,
+          height: BAR_H,
+          rx: 4,
+          transform: `rotate(${deg} ${CX} ${CY})`,
+        });
+        ghostRing.appendChild(ghost);
+
+        // Active 3D beveled gold bar
+        const rotWrap = makeEl("g", {
+          transform: `rotate(${deg} ${CX} ${CY})`,
+        });
+
+        const g = makeEl("g", {
+          class: "gold-bar",
+          filter: "url(#barDrop)",
+        });
+
+        // Outer dark/deep bevel base
+        g.appendChild(
+          makeEl("rect", {
+            x,
+            y,
+            width: BAR_W,
+            height: BAR_H,
+            rx: 4,
+            fill: "url(#goldSideBevel)",
+          })
+        );
+
+        // Top-left bright bevel edge
+        g.appendChild(
+          makeEl("rect", {
+            x: x + 1,
+            y: y + 1,
+            width: BAR_W - 3,
+            height: BAR_H - 3,
+            rx: 3.2,
+            fill: "url(#goldTopBevel)",
+          })
+        );
+
+        // Inner satin gold bullion face
+        g.appendChild(
+          makeEl("rect", {
+            class: "bar-face",
+            x: x + 3.2,
+            y: y + 3.2,
+            width: BAR_W - 6.4,
+            height: BAR_H - 6.4,
+            rx: 2,
+            fill: "url(#goldFaceGrad)",
+          })
+        );
+
+        rotWrap.appendChild(g);
+        barsRing.appendChild(rotWrap);
+        barGroups.push(g);
+      }
+
+      let timers = [];
+      const clearTimers = () => {
+        timers.forEach((id) => clearTimeout(id));
+        timers = [];
+      };
+
+      const runSequence = () => {
+        clearTimers();
+
+        barGroups.forEach((g) => g.classList.remove("is-lit", "is-flash"));
+        dialKt.classList.remove("is-visible");
+        dialShine.classList.remove("is-sweeping");
+        replayBar.classList.remove("is-ready");
+        dialNum.textContent = "01";
+        replayStatus.textContent = "01 / 24 Bars";
+
+        const stepMs = 115; // ~2.76s total smooth 1 -> 24 progression
+        for (let i = 0; i < TOTAL_BARS; i++) {
+          const id = setTimeout(() => {
+            const bar = barGroups[i];
+            bar.classList.add("is-lit", "is-flash");
+            setTimeout(() => bar.classList.remove("is-flash"), 220);
+
+            const count = String(i + 1).padStart(2, "0");
+            dialNum.textContent = count;
+            replayStatus.textContent = `${count} / 24 Bars`;
+
+            dialNum.classList.add("is-bump");
+            setTimeout(() => dialNum.classList.remove("is-bump"), 120);
+
+            if (i === TOTAL_BARS - 1) {
+              setTimeout(() => {
+                dialKt.classList.add("is-visible");
+                dialShine.classList.add("is-sweeping");
+                replayBar.classList.add("is-ready");
+              }, 160);
+            }
+          }, 160 + i * stepMs);
+          timers.push(id);
+        }
+      };
+
+      replayBtn.addEventListener("click", runSequence);
+      runSequence();
+    })();
+  </script>
+</body>
+</html>
