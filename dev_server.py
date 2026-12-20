@@ -23,7 +23,10 @@ class CustomHandler(http.server.SimpleHTTPRequestHandler):
                 return
         super().send_error(code, message, explain)
 
-socketserver.TCPServer.allow_reuse_address = True
-with socketserver.TCPServer(("127.0.0.1", PORT), CustomHandler) as httpd:
-    print(f"Serving {ROOT} on http://127.0.0.1:{PORT} (custom 404.html enabled)")
+class ThreadingServer(http.server.ThreadingHTTPServer):
+    allow_reuse_address = True
+    daemon_threads = True
+
+with ThreadingServer(("127.0.0.1", PORT), CustomHandler) as httpd:
+    print(f"Serving {ROOT} on http://127.0.0.1:{PORT} (threaded + custom 404.html)")
     httpd.serve_forever()

@@ -184,38 +184,25 @@
       led_4_s: "Over 1,000 gold appraisers trained across cooperative, government, and private institutions",
 
       /* Course Page (course.html) */
-      cr_hero_kicker: "3-Day Intensive Workshop · Jan 07–09, 2027",
-      cr_hero_title: "Gold Appraisal<br /><em>&amp; Purity</em> Training",
+      cr_el_title:
+        '<span class="el-hero__word1">gold</span><em class="el-hero__word2">appraisal</em>',
       cr_hero_note:
         "A 3-day intensive workshop teaching real touchstone rubbing, acid testing, wastage math, and fake-jewelry detection—built for jobs in banks and finance institutions.",
       cr_spec_1_k: "Schedule",
-      cr_spec_1_v: "3 Days · 10 AM – 5 PM",
+      cr_spec_1_v: "3 Days · 10:00 AM – 5:00 PM",
       cr_spec_2_k: "Eligibility",
-      cr_spec_2_v: "Age 18+ · 10th Pass & Above",
+      cr_spec_2_v: "Age 18+ · 10th Standard Pass & Above",
       cr_spec_3_k: "Venue",
-      cr_spec_3_v: "Villivakkam, Chennai",
-      cr_hero_btn: "Book Upcoming Batch",
-      cr_hero_syl: "08 Core Topics ↓",
-      cr_eyebrow: "Jan 07, 08 & 09, 2027 · 10 AM – 5 PM · Villivakkam, Chennai",
-      cr_lead_title:
-        "At 24 KT Institute, we train you with real testing tools so every valuation is <em>calm, ethical, and accurate</em>",
-      cr_sub_p1:
-        "Train directly on touchstones, precision weighing scales, microscopes, and testing salts—distinguishing genuine 18K–24K gold from electroplated and base-metal imitations.",
-      cr_sub_p2:
-        "Open to anyone age 18+ with 10th standard pass & above. Bring an Aadhaar Card copy, educational certificate, and 2 passport-size photographs to register.",
-      cr_sub_cta: "Ask Fee & Seat Availability →",
-      cr_trio_note:
-        "Every batch combines whiteboard bank LTV calculations with practical rubbing, acid checks, and hands-on ornament inspection in Chennai.",
-      cov_eyebrow: "Complete Syllabus · 08 Core Topics",
-      cov_title: "What You Will <em>Learn</em>",
+      cr_spec_3_v: "Villivakkam, Chennai · Jan 07–09, 2027",
+      cr_spec_4_k: "Admissions",
+      cr_hero_syl: "Explore 08 Modules ↓",
+      cr_lead_sub:
+        "Train directly on touchstones, precision weighing scales, microscopes, and testing salts — turning practical testing into calm, bank-ready precision across 8 core modules.",
+      cov_title: "What You Will <em>Learn!</em>",
       cov_prog_label: "Modules Explored",
-      cr_adm_k: "Admissions & Registration",
-      cr_adm_t: "Ready for the <em>Next Batch?</em>",
+      cr_adm_t: "Career pathways &amp; <em>admissions!</em>",
       cr_adm_sub:
-        "Upcoming 3-Day Workshop: Jan 07, 08 & 09, 2027 (10:00 AM – 5:00 PM) at Villivakkam, Chennai — preparing graduates for Cooperative Banks, Public Sector Banks, Pawnshops, and Finance Firms.",
-      cr_doc_1: "Copy of Aadhaar Card",
-      cr_doc_2: "Educational Qualification Certificate (10th pass or above)",
-      cr_doc_3: "2 Passport-size photographs · Age 18+",
+        "Prepares graduates for Cooperative Banks, Public Sector Banks, Pawnshops, and Private Finance Firms. Bring Aadhaar Card copy, 10th+ Qualification Certificate, and 2 passport photos to join the Jan 07–09, 2027 Villivakkam batch.",
       cr_adm_cta: "Reserve Your Seat",
       syl_1_t: "Gold Jewels Wastage",
       syl_1_d:
@@ -450,8 +437,8 @@
       led_4_s: "கூட்டுறவு, அரசு மற்றும் தனியார் நிறுவனங்களுக்காக 1,000-க்கும் மேற்பட்ட மதிப்பீட்டாளர்கள்",
 
       /* Course Page (course.html) */
-      cr_hero_kicker: "3 நாள் தீவிர பயிற்சி · ஜனவரி 07–09, 2027",
-      cr_hero_title: "தங்க நகை மதிப்பீடு<br /><em>&amp; தூய்மை</em> பயிற்சி",
+      cr_el_title:
+        '<span class="el-hero__word1">தங்க நகை</span><em class="el-hero__word2">மதிப்பீடு</em>',
       cr_hero_note:
         "உரசுக்கல் பயிற்சி, அமில சோதனை, சேதாரக் கணக்கீடு மற்றும் போலி நகை அடையாளம் காணுதலைக் கற்பிக்கும் 3 நாள் தீவிர நேரடி பயிற்சி வகுப்பு.",
       cr_spec_1_k: "கால அளவு",
@@ -459,29 +446,16 @@
       cr_spec_2_k: "கல்வித் தகுதி",
       cr_spec_2_v: "வயது 18+ · 10-ஆம் வகுப்பு & மேல்",
       cr_spec_3_k: "இடம்",
-      cr_spec_3_v: "வில்லிவாக்கம், சென்னை",
-      cr_hero_btn: "வகுப்பில் இணைய பதிவு செய்க",
+      cr_spec_3_v: "வில்லிவாக்கம், சென்னை · ஜன 07–09, 2027",
+      cr_spec_4_k: "சேர்க்கை",
       cr_hero_syl: "08 பாடத்திட்டங்கள் ↓",
-      cr_eyebrow: "ஜனவரி 07, 08 & 09, 2027 · காலை 10 – மாலை 5 · வில்லிவாக்கம், சென்னை",
-      cr_lead_title:
-        "24 KT பயிற்சி மையத்தில் உண்மையான சோதனைக் கருவிகளுடன் <em>துல்லியமாகவும் நேர்மையாகவும்</em> கற்றுக்கொள்ளுங்கள்",
-      cr_sub_p1:
-        "உரசுக்கல், துல்லிய எடை இயந்திரம், நுண்ணோக்கி மற்றும் சோதனை உப்புகள் மூலம் 18K–24K தங்கத்தையும் போலி நகைகளையும் பிரித்துப் பார்க்கப் பயிற்சி பெறுங்கள்.",
-      cr_sub_p2:
-        "வயது 18+ மற்றும் 10-ஆம் வகுப்பு தேர்ச்சி பெற்றவர்கள் சேரலாம். ஆதார் நகல், கல்விச் சான்றிதழ் மற்றும் 2 புகைப்படங்களுடன் பதிவு செய்யவும்.",
-      cr_sub_cta: "கட்டணம் & இட விவரம் கேட்க →",
-      cr_trio_note:
-        "ஒவ்வொரு தொகுதியும் வங்கி LTV கணக்கீடுகளுடன் நேரடி உரசுக்கல் மற்றும் நகை பரிசோதனையை இணைத்து நடத்தப்படுகிறது.",
-      cov_eyebrow: "முழு பாடத்திட்டம் · 08 முக்கிய பகுதிகள்",
-      cov_title: "நீங்கள் <em>கற்றுக்கொள்வது</em>",
+      cr_lead_sub:
+        "உரசுக்கல், துல்லிய எடை இயந்திரம், நுண்ணோக்கி மற்றும் சோதனை உப்புகள் மூலம் 8 முக்கிய பகுதிகளில் நேரடிப் பயிற்சி பெறுங்கள்.",
+      cov_title: "நீங்கள் <em>கற்றுக்கொள்வது!</em>",
       cov_prog_label: "பயிற்சி பகுதிகள்",
-      cr_adm_k: "சேர்க்கை & பதிவு",
-      cr_adm_t: "அடுத்த வகுப்பில் <em>இணையத் தயாரா?</em>",
+      cr_adm_t: "வேலைவாய்ப்பு &amp; <em>சேர்க்கை விவரம்!</em>",
       cr_adm_sub:
-        "அடுத்த 3 நாள் பயிற்சி: ஜனவரி 07, 08 & 09, 2027 (காலை 10 – மாலை 5), வில்லிவாக்கம், சென்னை — கூட்டுறவு வங்கிகள், பொதுத்துறை வங்கிகள் மற்றும் நிதி நிறுவன வேலைவாய்ப்புகளுக்கு தயார்படுத்துகிறது.",
-      cr_doc_1: "ஆதார் அட்டை நகல்",
-      cr_doc_2: "கல்வித் தகுதிச் சான்றிதழ் (10-ஆம் வகுப்பு அல்லது மேல்)",
-      cr_doc_3: "2 பாஸ்போர்ட் அளவு புகைப்படங்கள் · வயது 18+",
+        "கூட்டுறவு வங்கிகள், பொதுத்துறை வங்கிகள், அடகு கடைகள் மற்றும் தனியார் நிதி நிறுவன வேலைவாய்ப்புகளுக்கு தயார்படுத்துகிறது. ஆதார் நகல், 10-ஆம் வகுப்பு சான்றிதழ் மற்றும் 2 புகைப்படங்களுடன் ஜனவரி 07–09, 2027 வகுப்பில் இணையுங்கள்.",
       cr_adm_cta: "இடத்தை முன்பதிவு செய்க",
       syl_1_t: "தங்க நகைகள் சேதாரம் (Gold Jewels Wastage)",
       syl_1_d:
@@ -1257,11 +1231,11 @@
     }
 
     // Dedicated Course Page (course.html) GSAP Entrance & Syllabus Progress
-    if (document.querySelector(".course-hero")) {
+    if (document.querySelector(".el-hero")) {
       gsap.from(
-        [".course-hero__copy .eyebrow", ".course-hero__title", ".course-hero__note", ".course-hero__specs", ".course-hero__actions"],
+        [".el-hero__word1", ".el-hero__word2", ".el-spec", ".el-hero__caption"],
         {
-          y: 22,
+          y: 20,
           opacity: 0,
           stagger: 0.08,
           duration: 0.85,
@@ -1279,7 +1253,7 @@
       if (sylFill) {
         ScrollTrigger.create({
           trigger: covGrid,
-          start: "top 66%",
+          start: "top 68%",
           end: "bottom 78%",
           scrub: 0.35,
           onUpdate: (self) => {
@@ -1294,20 +1268,19 @@
           },
         });
       }
-      covItems.forEach((item, idx) => {
+      covItems.forEach((item) => {
         const bar = item.querySelector(".coverage-item__bar");
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: item,
-            start: "top 88%",
+            start: "top 90%",
             once: true,
           },
-          delay: (idx % 2) * 0.08,
         });
         tl.fromTo(
           item,
-          { y: 22, opacity: 0.25 },
-          { y: 0, opacity: 1, duration: 0.65, ease: "power3.out" }
+          { y: 18, opacity: 0.35 },
+          { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }
         );
         if (bar) {
           tl.fromTo(
@@ -1315,11 +1288,11 @@
             { scaleX: 0 },
             {
               scaleX: 1,
-              duration: 0.85,
+              duration: 0.75,
               ease: "power2.out",
               onStart: () => item.classList.add("is-progressed"),
             },
-            0.12
+            0.08
           );
         }
       });
@@ -1362,6 +1335,26 @@
   };
   initGSAP();
   playAutoIntro();
+
+  /* Course Pill Accordion Interaction (always active including reduced motion) */
+  const syllabusPills = Array.from(document.querySelectorAll(".el-pill"));
+  syllabusPills.forEach((pill) => {
+    const btn = pill.querySelector(".el-pill__trigger");
+    btn?.addEventListener("click", () => {
+      const willOpen = !pill.classList.contains("is-open");
+      syllabusPills.forEach((p) => {
+        p.classList.remove("is-open");
+        p.querySelector(".el-pill__trigger")?.setAttribute("aria-expanded", "false");
+      });
+      if (willOpen) {
+        pill.classList.add("is-open");
+        btn.setAttribute("aria-expanded", "true");
+      }
+      setTimeout(() => {
+        if (window.ScrollTrigger) ScrollTrigger.refresh();
+      }, 380);
+    });
+  });
 
   /* Mobile Drawer */
   const menuBtn = document.getElementById("menuBtn");
