@@ -133,9 +133,8 @@
       gal_3: "VVS 10th Batch — LTV & loan valuation class",
       gal_4: "Batch graduates with course booklets",
       gal_5: "Completed training batch with faculty",
-      gal_edii_1: "EDII-TN Gold Appraiser Cohort (editn.in)",
-      gal_edii_2: "EDII-TN Workshop Batch — Chennai (editn.in)",
-      edii_link: "EDII-TN Trainer · editn.in ↗",
+      gal_edii_1: "EDII-TN Gold Appraiser Cohort",
+      gal_edii_2: "EDII-TN Workshop Batch — Chennai",
       kural_eyebrow: "Thirukkural · 267",
       kural_cite: "— திருக்குறள் 267 · Thiruvalluvar",
       kural_meaning:
@@ -408,9 +407,8 @@
       gal_3: "VVS 10th Batch — LTV & கடன் மதிப்பீட்டு வகுப்பு",
       gal_4: "பயிற்சி கையேடுகளுடன் மாணவர்கள்",
       gal_5: "பயிற்சி நிறைவு குழுப் புகைப்படம்",
-      gal_edii_1: "EDII-TN தங்க மதிப்பீட்டாளர் பயிற்சி குழு (editn.in)",
-      gal_edii_2: "EDII-TN பயிற்சித் தொகுதி — சென்னை (editn.in)",
-      edii_link: "EDII-TN பயிற்சியாளர் · editn.in ↗",
+      gal_edii_1: "EDII-TN தங்க மதிப்பீட்டாளர் பயிற்சி குழு",
+      gal_edii_2: "EDII-TN பயிற்சித் தொகுதி — சென்னை",
       kural_eyebrow: "திருக்குறள் · 267",
       kural_cite: "— திருக்குறள் 267 · திருவள்ளுவர்",
       kural_meaning:
