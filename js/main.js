@@ -286,7 +286,8 @@
       ct_sub:
         "Reach out directly to confirm batch seats, fee details, and venue instructions for Villivakkam, Chennai.",
       ct_card_t: "Contact Us",
-      ct_phone_sub: "Direct Call & WhatsApp Admissions",
+      ct_phone_sub: "Direct Call Admissions",
+      ct_wa_sub: "WhatsApp Admissions",
       ct_email_sub: "Official Institute Desk",
       ct_venue_val: "Villivakkam, Chennai",
       ct_venue_sub: "3-Day Training Venue · 10 AM – 5 PM",
@@ -588,7 +589,8 @@
       ct_sub:
         "பயிற்சி கட்டணம், இட இருப்பு மற்றும் வில்லிவாக்கம் வழி விவரங்களுக்கு நேரடியாகத் தொடர்பு கொள்ளவும்.",
       ct_card_t: "தொடர்பு விவரம்",
-      ct_phone_sub: "நேரடி அழைப்பு & WhatsApp முன்பதிவு",
+      ct_phone_sub: "நேரடி அழைப்பு முன்பதிவு",
+      ct_wa_sub: "WhatsApp முன்பதிவு",
       ct_email_sub: "அதிகாரப்பூர்வ மின்னஞ்சல்",
       ct_venue_val: "வில்லிவாக்கம், சென்னை",
       ct_venue_sub: "3 நாள் பயிற்சி இடம் · காலை 10 – மாலை 5",
